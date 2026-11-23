@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>チームの五行バランスチェック ― あなたのチーム、何色が足りない？｜経営と陰陽五行</title>
+<meta name="description" content="メンバーの生年月日を入れるだけで、チームの五行（木・火・土・金・水）のバランスと、足りない持ち味、ひとりひとりに向いた持ち場がわかる無料チェック。">
+<link rel="canonical" href="https://yabemasaru23-source.github.io/nikkan-check/team.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="あなたのチーム、何色が足りない？ ― チームの五行バランスチェック">
+<meta property="og:description" content="メンバーの生年月日で、チームに足りない持ち味と、向いた持ち場がわかる無料チェック。">
+<meta property="og:url" content="https://yabemasaru23-source.github.io/nikkan-check/team.html">
+<meta property="og:image" content="https://yabemasaru23-source.github.io/nikkan-check/ogp-team.png">
+<meta property="og:site_name" content="営業革命！売上倍増コンテンツ集">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script src="analytics.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;900&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f6f2; --paper: #ffffff; --ink: #1f2430; --ink-soft: #5b6170; --line: #e1e0da;
+  --moku: #2d9a5a; --ka: #e2463b; --do: #d79a1e; --kin: #7d8798; --sui: #2f6fd0;
+  --accent: #ff6a2b;
+  --mincho: "Zen Old Mincho", "Yu Mincho", serif;
+  --gothic: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--gothic); font-size: 17px; line-height: 1.85; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 64px; }
+.rainbow { height: 8px; background: linear-gradient(90deg, var(--moku) 0 20%, var(--ka) 20% 40%, var(--do) 40% 60%, var(--kin) 60% 80%, var(--sui) 80%); }
+header { text-align: center; padding: 34px 0 8px; }
+.kicker { display: inline-block; padding: 4px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 900; font-size: .85rem; letter-spacing: .1em; }
+h1 { font-family: var(--mincho); font-weight: 900; font-size: clamp(1.7rem, 6.5vw, 2.5rem); line-height: 1.4; margin: 14px 0 8px; }
+h1 em { font-style: normal; background: linear-gradient(transparent 60%, #ffd8c7 60%); }
+.lead { color: var(--ink-soft); margin: 0 0 24px; }
+.form { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px 16px; }
+.row { display: grid; grid-template-columns: 30px 1.3fr 1.2fr .9fr .9fr 34px; gap: 8px; align-items: center; margin-bottom: 10px; }
+.row .no { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: .85rem; }
+.row .del { border: 0; background: none; color: var(--ink-soft); font-size: 1.3rem; cursor: pointer; padding: 0; }
+select, input[type=text] { font: inherit; font-size: 1rem; padding: 9px 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; min-width: 0; }
+select:focus, input:focus, button:focus-visible, a:focus-visible { outline: 3px solid var(--sui); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.add { width: 100%; border: 2px dashed var(--line); background: none; border-radius: 12px; padding: 10px; font: inherit; font-weight: 900; color: var(--ink-soft); cursor: pointer; }
+.go { margin-top: 18px; width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 900; font-size: 1.15rem; padding: 15px; border-radius: 999px; background: var(--accent); color: #fff; box-shadow: 0 5px 0 #c24813; }
+.go:active { transform: translateY(2px); box-shadow: 0 3px 0 #c24813; }
+.privacy { font-size: .78rem; color: var(--ink-soft); margin: 12px 0 0; text-align: center; }
+.result { margin-top: 28px; }
+.result[hidden] { display: none; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 22px 18px; margin-bottom: 16px; }
+h2 { font-family: var(--mincho); font-weight: 900; font-size: 1.6rem; margin: 0 0 6px; text-align: center; line-height: 1.45; }
+h3 { font-family: var(--mincho); font-weight: 900; font-size: 1.25rem; margin: 0 0 12px; }
+.sub { text-align: center; color: var(--ink-soft); margin: 0 0 16px; }
+.bars { display: grid; gap: 8px; }
+.bar { display: grid; grid-template-columns: 64px 1fr 44px; align-items: center; gap: 10px; font-weight: 900; }
+.bar .track { height: 22px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 999px; transition: width .6s; }
+.bar .zero { color: var(--accent); font-size: .8rem; }
+.members { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.members li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; align-items: center; background: var(--bg); border-radius: 14px; padding: 10px 12px; }
+.members b { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 12px; color: #fff; font-family: var(--mincho); font-weight: 900; font-size: 34px; line-height: 1; }
+.members span { font-weight: 900; }
+.members small { display: block; color: var(--ink-soft); font-size: .85rem; line-height: 1.6; }
+.alert { border-left: 6px solid var(--accent); background: #fff4ee; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.alert b { color: #c24813; }
+.ok { border-left: 6px solid var(--moku); background: #eef8f1; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.flow { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.flow li { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: start; }
+.flow .g { color: #fff; font-weight: 900; border-radius: 10px; text-align: center; padding: 4px 0; font-size: .9rem; }
+.flow .who { font-size: .95rem; }
+.flow .who i { font-style: normal; color: var(--accent); font-weight: 900; }
+.share { display: flex; gap: 10px; flex-wrap: wrap; }
+.share a, .share button { flex: 1; min-width: 140px; text-align: center; text-decoration: none; font: inherit; font-weight: 900; padding: 12px; border-radius: 999px; border: 0; cursor: pointer; color: #fff; }
+.share .x { background: #111; } .share .line { background: #06C755; } .share .copy { background: var(--ink-soft); }
+.next { text-align: center; }
+.next a { display: inline-block; margin: 4px 8px; color: var(--sui); font-weight: 900; }
+.again { display: block; margin: 0 auto; background: none; border: 0; color: var(--ink-soft); text-decoration: underline; font: inherit; cursor: pointer; }
+.roles { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: .95rem; }
+.roles li { background: var(--bg); border-radius: 10px; padding: 8px 12px; }
+.note-s { font-size: .78rem; color: var(--ink-soft); line-height: 1.7; }
+footer { text-align: center; font-size: .8rem; color: var(--ink-soft); padding: 20px 16px 40px; }
+@media (max-width: 520px) {
+  .row { grid-template-columns: 26px 1.3fr 1fr 1fr 28px; gap: 6px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+  .row .no { grid-row: 1; grid-column: 1; }
+  .row .nm { grid-row: 1; grid-column: 2 / 5; }
+  .row .del { grid-row: 1; grid-column: 5; }
+  .row .yy { grid-row: 2; grid-column: 2; } .row .mm { grid-row: 2; grid-column: 3; } .row .dd { grid-row: 2; grid-column: 4; }
+  select { padding: 9px 2px; font-size: .95rem; }
+}
+</style>
+</head>
+<body>
+<div class="rainbow"></div>
+<div class="wrap">
+  <header>
+    <span class="kicker">経営と陰陽五行 ｜ 無料チェック 第6弾</span>
+    <h1>あなたのチーム、<br><em>何色が足りない？</em></h1>
+    <p class="lead">メンバーの生年月日を入れるだけ。<br>チームの五行バランスと、ひとりひとりに向いた持ち場がわかります。</p>
+  </header>
+
+  <form class="form" id="f">
+    <div id="rows"></div>
+    <button class="add" type="button" id="add">＋ メンバーを追加（最大10人）</button>
+    <button class="go" type="submit">チームのバランスを調べる</button>
+    <p class="privacy">入力した内容は、このページの中だけで計算します。どこにも送られません。</p>
+  </form>
+
+  <div class="result" id="result" hidden aria-live="polite">
+    <div class="card" id="summary"></div>
+    <div class="card" id="mem"></div>
+    <div class="card" id="advice"></div>
+    <div class="card" id="flowCard"></div>
+    <div class="card">
+      <h3>結果をシェアする</h3>
+      <div class="share">
+        <a class="x" id="shareX" target="_blank" rel="noopener">Xでシェア</a>
+        <a class="line" id="shareLine" target="_blank" rel="noopener">LINEで送る</a>
+        <button class="copy" type="button" id="copy">リンクをコピー</button>
+      </div>
+      <p class="note-s" style="margin-top:12px">シェアされるのは「足りない色」だけです。生年月日や名前は送られません。</p>
+    </div>
+    <div class="card next">
+      <h3>ほかのチェックもどうぞ</h3>
+      <a href="./">日干チェック</a><a href="aisho.html">右腕との相性</a><a href="nen.html">年の巡り</a><a href="eigyo.html">決めゼリフ</a><a href="boku.html">迷ったときの一枚</a><br>
+      <a href="https://note.com/lucky_panda5334/m/md9f7d3ee7413" id="more">連載「経営と陰陽五行」を読む →</a>
+    </div>
+    <button class="again" type="button" id="again">メンバーを変えて調べる</button>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <h3>五行ごとの「向いた持ち場」</h3>
+    <ul class="roles" id="roles"></ul>
+    <p class="note-s" style="margin:12px 0 0">※ 生まれた日の「日干（にっかん）」だけで見る、かんたん版です。向き・不向きの目安で、人の価値を決めるものではありません。夜11時以降に生まれた方は、翌日の字で見る考え方もあります。メンバーの生年月日は、ご本人の了解のうえでお使いください。</p>
+  </div>
+</div>
+<footer>営業革命！売上倍増コンテンツ集 ｜ 経営と陰陽五行</footer>
+
+<script>
+(() => {
+  'use strict';
+  const track = (n, p) => { if (typeof window.qmTrack === 'function') window.qmTrack(n, p); };
+  // 日干 = (1970-01-01 からの日数 + 7) mod 10（1900〜2050 年の全日付で検証ずみの式）
+  const dayKan = (y, m, d) => (((Math.floor(Date.UTC(y, m - 1, d) / 864e5) + 7) % 10) + 10) % 10;
+  const KAN = [
+    ['甲', 'きのえ', '大樹'], ['乙', 'きのと', '草花'], ['丙', 'ひのえ', '太陽'], ['丁', 'ひのと', '灯火'], ['戊', 'つちのえ', '大山'],
+    ['己', 'つちのと', '田畑'], ['庚', 'かのえ', '刀剣'], ['辛', 'かのと', '宝石'], ['壬', 'みずのえ', '大海'], ['癸', 'みずのと', '雨露'],
+  ];
+  const ORDER = ['木', '火', '土', '金', '水'];
+  const COLOR = { 木: 'var(--moku)', 火: 'var(--ka)', 土: 'var(--do)', 金: 'var(--kin)', 水: 'var(--sui)' };
+  const CNAME = { 木: '緑', 火: '赤', 土: '黄', 金: '白', 水: '青' };
+  const G = {
+    木: { power: '伸ばす力', role: '企画・新しいことの立ち上げ・人を育てる', lack: '新しいことが始まらない。人が育たず、同じ人ばかりががんばる', many: 'アイデアや計画は多いが、広げすぎて収拾がつかなくなりがち', step: '企画を立てる' },
+    火: { power: '広げる力', role: '営業・広報・プレゼン・場を盛り上げる', lack: 'よい商品があっても知られない。会議が静かで、熱が伝わらない', many: '勢いはあるが、燃え尽きやすい。言いっぱなしで終わりがち', step: '発信して広める' },
+    土: { power: 'まとめる力', role: '管理・調整・お客さまのフォロー・社内のまとめ役', lack: '決まったことが続かない。人と人の間をつなぐ人がいない', many: '安定はしているが、変化に腰が重い。前例どおりになりがち', step: '形にして回す' },
+    金: { power: '決める力', role: '品質・経理・ルールづくり・決断と見直し', lack: '決めきれない。ムダや甘さを指摘する人がいない', many: '正しさにこだわり、空気が張りつめがち。減点主義になりやすい', step: '磨いて決める' },
+    水: { power: '知恵の力', role: '情報集め・分析・戦略・外とのつなぎ役', lack: '先を読む人がいない。情報が入らず、同じやり方を続けてしまう', many: '考えは深いが、動きが遅い。情報を集めて満足しがち', step: '振り返って次に活かす' },
+  };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const opt = (sel, from, to, val, suffix) => { sel.innerHTML = ''; for (let i = from; i <= to; i++) sel.add(new Option(i + suffix, i, false, i === val)); };
+  const daysIn = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+
+  $('roles').innerHTML = ORDER.map(g => `<li><b style="color:${COLOR[g]}">${g}（${CNAME[g]}）＝${G[g].power}</b>：${G[g].role}</li>`).join('');
+
+  let seq = 0;
+  function addRow(year, label) {
+    const box = $('rows');
+    if (box.children.length >= 10) return;
+    const id = 'r' + (seq++);
+    const div = document.createElement('div');
+    div.className = 'row'; div.dataset.id = id;
+    div.innerHTML = `<span class="no"></span>
+      <label class="nm"><span class="sr">呼び名</span><input type="text" maxlength="10" placeholder="${esc(label)}"></label>
+      <label class="yy"><span class="sr">生まれ年</span><select></select></label>
+      <label class="mm"><span class="sr">月</span><select></select></label>
+      <label class="dd"><span class="sr">日</span><select></select></label>
+      <button class="del" type="button" aria-label="このメンバーを消す">×</button>`;
+    box.append(div);
+    const [ys, ms, ds] = div.querySelectorAll('select');
+    opt(ys, 1930, 2015, year, '年'); opt(ms, 1, 12, 1, '月');
+    const fill = () => { const n = daysIn(+ys.value, +ms.value); opt(ds, 1, n, Math.min(+ds.value || 1, n), '日'); };
+    fill(); ys.addEventListener('change', fill); ms.addEventListener('change', fill);
+    div.querySelector('.del').addEventListener('click', () => { if (box.children.length > 2) { div.remove(); renum(); } });
+    renum();
+  }
+  function renum() {
+    [...$('rows').children].forEach((r, i) => { r.querySelector('.no').textContent = i + 1; });
+    $('add').disabled = $('rows').children.length >= 10;
+  }
+  addRow(1975, 'あなた'); addRow(1985, '例：山田さん'); addRow(1992, '例：佐藤さん');
+  $('add').addEventListener('click', () => addRow(1990, '呼び名（なくてもOK）'));
+
+  function read() {
+    return [...$('rows').children].map((r, i) => {
+      const [ys, ms, ds] = r.querySelectorAll('select');
+      const k = dayKan(+ys.value, +ms.value, +ds.value);
+      const name = r.querySelector('input').value.trim() || (i === 0 ? 'あなた' : `メンバー${i + 1}`);
+      return { name, k, g: ORDER[Math.floor(k / 2)] };
+    });
+  }
+
+  function show(list) {
+    const n = list.length;
+    const cnt = Object.fromEntries(ORDER.map(g => [g, list.filter(p => p.g === g).length]));
+    const missing = ORDER.filter(g => cnt[g] === 0);
+    const max = Math.max(...ORDER.map(g => cnt[g]));
+    const heavy = ORDER.filter(g => cnt[g] === max && max >= Math.max(2, Math.ceil(n / 2)));
+
+    const head = missing.length === 0
+      ? `5色そろった<br>「フルカラー」チーム！`
+      : `このチームに<br>足りない色は…<br>${missing.map(g => `<span style="color:${COLOR[g]};white-space:nowrap">${CNAME[g]}（${g}）</span>`).join('・')}`;
+    $('summary').innerHTML = `<h2>${head}</h2>
+      <p class="sub">${n}人のチームの五行バランス</p>
+      <div class="bars">${ORDER.map(g => `<div class="bar"><span style="color:${COLOR[g]}">${g}・${CNAME[g]}</span>
+        <div class="track"><div class="fill" style="width:${cnt[g] / n * 100}%;background:${COLOR[g]}"></div></div>
+        <span>${cnt[g] ? cnt[g] + '人' : '<span class="zero">0人</span>'}</span></div>`).join('')}</div>`;
+
+    $('mem').innerHTML = `<h3>ひとりひとりの持ち味と、向いた持ち場</h3><ul class="members">${list.map(p => {
+      const [k, yomi, tatoe] = KAN[p.k];
+      return `<li><b style="background:${COLOR[p.g]}">${k}</b><div><span>${esc(p.name)}</span>
+        <small>${k}（${yomi}）＝${tatoe}タイプ ／ ${p.g}の「${G[p.g].power}」<br>向いた持ち場：${G[p.g].role}</small></div></li>`;
+    }).join('')}</ul>`;
+
+    let adv = '<h3>このチームへのアドバイス</h3>';
+    missing.forEach(g => {
+      adv += `<div class="alert"><b>${CNAME[g]}（${g}）＝${G[g].power}が足りません</b><br>起きやすいこと：${G[g].lack}。<br>
+        手当て：「${G[g].role.split('・')[0]}」を、だれかが意識して担当する。外部の協力者や、次の採用で${g}の人を探すのも手です。</div>`;
+    });
+    heavy.forEach(g => {
+      adv += `<div class="alert" style="border-color:${COLOR[g]};background:var(--bg)"><b style="color:inherit">${CNAME[g]}（${g}）が多めのチーム</b><br>${G[g].many}。<br>
+        手当て：少数派の色の人の意見を、あえて先に聞く時間をつくりましょう。</div>`;
+    });
+    if (!missing.length && !heavy.length) adv += `<div class="ok"><b>バランスの良いチームです</b><br>あとは、ひとりひとりを向いた持ち場に置けているかを確かめましょう。</div>`;
+    adv += `<p class="note-s" style="margin:8px 0 0">足りない色があるのは悪いことではありません。「どこが手薄か」を全員が知っていれば、カバーできます。</p>`;
+    $('advice').innerHTML = adv;
+
+    $('flowCard').innerHTML = `<h3>仕事の流れに置くと（木→火→土→金→水）</h3>
+      <p style="margin:0 0 12px;color:var(--ink-soft);font-size:.95rem">五行は「生み出す順番」でつながっています。プロジェクトもこの順に担当を置くと、仕事が自然に流れます。</p>
+      <ul class="flow">${ORDER.map(g => {
+        const who = list.filter(p => p.g === g).map(p => esc(p.name));
+        return `<li><span class="g" style="background:${COLOR[g]}">${g}</span><span class="who">${G[g].step}：${who.length ? who.join('、') : '<i>担当がいません → だれかが意識して受け持つ</i>'}</span></li>`;
+      }).join('')}</ul>`;
+
+    const url = location.origin + location.pathname;
+    const text = missing.length ? `うちのチームに足りない色は「${missing.map(g => CNAME[g]).join('・')}」でした。あなたのチームは？ #経営と陰陽五行` : `うちのチームは5色そろった「フルカラー」でした。あなたのチームは？ #経営と陰陽五行`;
+    $('shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+    $('shareLine').href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+    $('shareX').onclick = () => track('share', { tool: 'team', method: 'x' });
+    $('shareLine').onclick = () => track('share', { tool: 'team', method: 'line' });
+    $('more').onclick = () => track('more_click', { tool: 'team' });
+    $('copy').onclick = () => {
+      track('share', { tool: 'team', method: 'copy' });
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+        .then(() => { $('copy').textContent = 'コピーしました'; })
+        .catch(() => { prompt('このリンクをコピーしてください', url); });
+    };
+    track('check_done', { tool: 'team', result: missing.length ? '不足:' + missing.join('') : 'フルカラー' });
+    $('result').hidden = false;
+    $('summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $('f').addEventListener('submit', e => { e.preventDefault(); show(read()); });
+  $('again').addEventListener('click', () => { $('result').hidden = true; $('copy').textContent = 'リンクをコピー'; $('f').scrollIntoView({ behavior: 'smooth' }); });
+})();
+</script>
+</body>
+</html>
