@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなた専用 経営カレンダー ― 攻める月・固める月がわかる｜経営と陰陽五行</title>
+<meta name="description" content="生年月日を選ぶだけで、1年12か月の「攻める月」「固める月」「蓄える月」がわかる無料チェック。陰陽五行の月の巡りから、あなた専用の経営カレンダーをつくります。">
+<link rel="canonical" href="https://yabemasaru23-source.github.io/nikkan-check/calendar.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="あなた専用 経営カレンダー ― 攻める月・固める月がわかる">
+<meta property="og:description" content="生年月日で、1年12か月の「攻める月」「固める月」がわかる無料チェック。">
+<meta property="og:url" content="https://yabemasaru23-source.github.io/nikkan-check/calendar.html">
+<meta property="og:image" content="https://yabemasaru23-source.github.io/nikkan-check/ogp-calendar.png">
+<meta property="og:site_name" content="営業革命！売上倍増コンテンツ集">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script src="analytics.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;900&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fbf4f4; --paper: #ffffff; --ink: #2a2326; --ink-soft: #6a5f63; --line: #ecdfe1;
+  --ume: #c8325f; --ume-d: #8f1f42; --ume-soft: #fbe3ea;
+  --moku: #2d7a4a; --ka: #c03430; --do: #a87018; --kin: #5d6a7c; --sui: #2854a0;
+  --kumu: #a87018; --dasu: #e0582b; --toru: #c8325f; --katame: #2854a0; --takuwae: #2d7a4a;
+  --mincho: "Zen Old Mincho", "Yu Mincho", serif;
+  --gothic: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--gothic); font-size: 17px; line-height: 1.85; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 64px; }
+header { text-align: center; padding: 36px 0 8px; }
+.kicker { display: inline-block; padding: 4px 16px; border-radius: 999px; background: var(--ume); color: #fff; font-weight: 900; font-size: .85rem; letter-spacing: .1em; }
+h1 { font-family: var(--mincho); font-weight: 900; font-size: clamp(1.7rem, 6.5vw, 2.5rem); line-height: 1.4; margin: 14px 0 8px; }
+h1 em { font-style: normal; color: var(--ume); }
+.lead { color: var(--ink-soft); margin: 0 0 24px; }
+.form { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 22px 18px; }
+.form p { margin: 0 0 10px; font-weight: 700; }
+.selects { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+.yearsel { margin-top: 14px; display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; font-weight: 700; }
+select { font: inherit; font-size: 1.05rem; padding: 10px 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; }
+select:focus, button:focus-visible, a:focus-visible { outline: 3px solid var(--sui); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.go { margin-top: 18px; width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 900; font-size: 1.15rem; padding: 15px; border-radius: 999px; background: var(--ume); color: #fff; box-shadow: 0 5px 0 var(--ume-d); }
+.go:active { transform: translateY(2px); box-shadow: 0 3px 0 var(--ume-d); }
+.privacy { font-size: .78rem; color: var(--ink-soft); margin: 12px 0 0; text-align: center; }
+.result { margin-top: 28px; }
+.result[hidden] { display: none; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 22px 18px; margin-bottom: 16px; }
+h2 { font-family: var(--mincho); font-weight: 900; font-size: 1.5rem; margin: 0 0 8px; text-align: center; line-height: 1.45; }
+h3 { font-family: var(--mincho); font-weight: 900; font-size: 1.25rem; margin: 0 0 12px; }
+.me { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.me .k { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 14px; color: #fff; font-family: var(--mincho); font-weight: 900; font-size: 40px; flex: none; }
+.me p { margin: 0; }
+.yearbox { border-radius: 16px; padding: 14px 16px; color: #fff; text-align: center; }
+.yearbox b { display: block; font-family: var(--mincho); font-size: 1.6rem; }
+.cal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.m { border-radius: 14px; padding: 10px 4px; text-align: center; color: #fff; line-height: 1.3; }
+.m small { display: block; font-size: .72rem; opacity: .92; }
+.m b { display: block; font-size: 1.25rem; margin: 2px 0; }
+.m .n { font-size: 1rem; font-weight: 900; }
+.m.now { outline: 4px solid var(--ink); outline-offset: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 12px; font-size: .85rem; font-weight: 700; }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; background: var(--c); }
+.list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.list li { border-left: 6px solid var(--c); background: var(--bg); border-radius: 10px; padding: 10px 12px; }
+.list li b { color: var(--c); }
+.list li small { display: block; color: var(--ink-soft); font-size: .82rem; }
+.tips { margin: 0; padding-left: 1.2em; }
+.tips li { margin-bottom: 6px; }
+.share { display: flex; gap: 10px; flex-wrap: wrap; }
+.share a, .share button { flex: 1; min-width: 140px; text-align: center; text-decoration: none; font: inherit; font-weight: 900; padding: 12px; border-radius: 999px; border: 0; cursor: pointer; color: #fff; }
+.share .x { background: #111; } .share .line { background: #06C755; } .share .copy { background: var(--ink-soft); }
+.next { text-align: center; }
+.next a { display: inline-block; margin: 4px 8px; color: var(--ume); font-weight: 900; }
+.again { display: block; margin: 0 auto; background: none; border: 0; color: var(--ink-soft); text-decoration: underline; font: inherit; cursor: pointer; }
+.note-s { font-size: .78rem; color: var(--ink-soft); line-height: 1.7; }
+footer { text-align: center; font-size: .8rem; color: var(--ink-soft); padding: 20px 16px 40px; }
+@media (max-width: 480px) { .cal { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">経営と陰陽五行 ｜ 無料チェック 第7弾</span>
+    <h1>あなた専用<br><em>経営カレンダー</em></h1>
+    <p class="lead">生年月日を選ぶだけ。<br>1年12か月の「攻める月」「固める月」「蓄える月」がわかります。</p>
+  </header>
+
+  <form class="form" id="f">
+    <p>あなた（経営者）の生年月日</p>
+    <div class="selects">
+      <label><span class="sr">生まれ年</span><select id="y"></select></label>
+      <label><span class="sr">月</span><select id="m"></select></label>
+      <label><span class="sr">日</span><select id="d"></select></label>
+    </div>
+    <label class="yearsel">つくる年<select id="cy"></select></label>
+    <button class="go" type="submit">カレンダーをつくる</button>
+    <p class="privacy">入力した生年月日は、このページの中だけで計算します。どこにも送られません。</p>
+  </form>
+
+  <div class="result" id="result" hidden aria-live="polite">
+    <div class="card" id="summary"></div>
+    <div class="card" id="calCard"></div>
+    <div class="card" id="detail"></div>
+    <div class="card" id="plan"></div>
+    <div class="card">
+      <h3>結果をシェアする</h3>
+      <div class="share">
+        <a class="x" id="shareX" target="_blank" rel="noopener">Xでシェア</a>
+        <a class="line" id="shareLine" target="_blank" rel="noopener">LINEで送る</a>
+        <button class="copy" type="button" id="copy">リンクをコピー</button>
+      </div>
+      <p class="note-s" style="margin-top:12px">シェアされるのは「年のテーマ」だけです。生年月日は送られません。</p>
+    </div>
+    <div class="card next">
+      <h3>ほかのチェックもどうぞ</h3>
+      <a href="./">日干チェック</a><a href="nen.html">3年の巡り</a><a href="team.html">チームの五行バランス</a><a href="aisho.html">右腕との相性</a><a href="eigyo.html">決めゼリフ</a><a href="boku.html">迷ったときの一枚</a><br>
+      <a href="https://note.com/lucky_panda5334/m/md9f7d3ee7413" id="more">連載「経営と陰陽五行」を読む →</a>
+    </div>
+    <button class="again" type="button" id="again">別の生年月日・年で調べる</button>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <h3>月のテーマは5つ</h3>
+    <ul class="list" id="legendList"></ul>
+    <p class="note-s" style="margin:12px 0 0">※ 陰陽五行の月は、毎月1日ではなく「節（せつ）」の日で切りかわります（2月なら立春の4日ごろ）。表の日付はおおよその目安です。生まれた日の「日干（にっかん）」だけで見るかんたん版で、良い月・悪い月を決めるものではありません。</p>
+  </div>
+</div>
+<footer>営業革命！売上倍増コンテンツ集 ｜ 経営と陰陽五行</footer>
+
+<script>
+(() => {
+  'use strict';
+  const track = (n, p) => { if (typeof window.qmTrack === 'function') window.qmTrack(n, p); };
+  // 日干 = (1970-01-01 からの日数 + 7) mod 10 ／ 年の干 = (西暦 - 4) mod 10（立春で切りかえ）
+  // 月の干：寅月（立春〜）の干 = (年の干 mod 5) × 2 + 2（五虎遁）。以後1か月ごとに1つ進む
+  const dayKan = (y, m, d) => (((Math.floor(Date.UTC(y, m - 1, d) / 864e5) + 7) % 10) + 10) % 10;
+  const yearKan = Y => (((Y - 4) % 10) + 10) % 10;
+  const toraKan = Y => ((yearKan(Y) % 5) * 2 + 2) % 10;
+  // 西暦の1〜12月にあたる月の干（1月＝前の年の丑月）
+  const monthKans = Y => Array.from({ length: 12 }, (_, i) => i === 0 ? (toraKan(Y - 1) + 11) % 10 : (toraKan(Y) + i - 1) % 10);
+  const SETSU = ['1/5', '2/4', '3/6', '4/5', '5/5', '6/6', '7/7', '8/7', '9/8', '10/8', '11/7', '12/7'];
+
+  const KAN = [
+    ['甲', 'きのえ', '大樹'], ['乙', 'きのと', '草花'], ['丙', 'ひのえ', '太陽'], ['丁', 'ひのと', '灯火'], ['戊', 'つちのえ', '大山'],
+    ['己', 'つちのと', '田畑'], ['庚', 'かのえ', '刀剣'], ['辛', 'かのと', '宝石'], ['壬', 'みずのえ', '大海'], ['癸', 'みずのと', '雨露'],
+  ];
+  const ORDER = ['木', '火', '土', '金', '水'];
+  const COLOR = { 木: 'var(--moku)', 火: 'var(--ka)', 土: 'var(--do)', 金: 'var(--kin)', 水: 'var(--sui)' };
+  const gyoOf = i => ORDER[Math.floor(i / 2)];
+
+  const T = {
+    nakama:  { m: '組む月',   y: '仲間の年', c: 'var(--kumu)',    todo: '幹部・右腕と方針をそろえる。協力先と打ち合わせ。チームの集まりを入れる', care: '張り合い・独断' },
+    hasshin: { m: '出す月',   y: '発信の年', c: 'var(--dasu)',    todo: '新商品・キャンペーン・セミナー・SNSなど、外に出すことを入れる', care: '言いすぎ・やりすぎ' },
+    seika:   { m: '取る月',   y: '成果の年', c: 'var(--toru)',    todo: '営業の勝負・契約・値上げ・回収など、成果を取りにいく予定を入れる', care: '欲張り・体力の使いすぎ' },
+    sekinin: { m: '固める月', y: '責任の年', c: 'var(--katame)',  todo: 'ルール・組織図・数字の見直し。任せる人を決める。決算や監査の準備', care: 'かかえこみ・プレッシャー' },
+    manabi:  { m: '蓄える月', y: '学びの年', c: 'var(--takuwae)', todo: '研修・読書・視察。計画づくりや振り返り。休みもこの月に', care: '考えるだけで終わること' },
+  };
+  function theme(me, k) {
+    const x = ORDER.indexOf(gyoOf(me)), y = ORDER.indexOf(gyoOf(k));
+    if (x === y) return 'nakama';
+    if ((x + 1) % 5 === y) return 'hasshin';
+    if ((x + 2) % 5 === y) return 'seika';
+    if ((y + 2) % 5 === x) return 'sekinin';
+    return 'manabi';
+  }
+
+  const $ = id => document.getElementById(id);
+  const opt = (sel, from, to, val, suffix) => { sel.innerHTML = ''; for (let i = from; i <= to; i++) sel.add(new Option(i + suffix, i, false, i === val)); };
+  const daysIn = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const now = new Date(Date.now() + 9 * 3600e3);
+  const thisY = now.getUTCFullYear(), defY = now.getUTCMonth() >= 9 ? thisY + 1 : thisY;   // 10月以降は来年のカレンダーを既定に
+  opt($('y'), 1930, 2010, 1975, '年'); opt($('m'), 1, 12, 1, '月');
+  const fill = () => { const n = daysIn(+$('y').value, +$('m').value); opt($('d'), 1, n, Math.min(+$('d').value || 1, n), '日'); };
+  fill(); $('y').addEventListener('change', fill); $('m').addEventListener('change', fill);
+  opt($('cy'), thisY - 1, thisY + 3, defY, '年');
+
+  $('legendList').innerHTML = Object.values(T).map(t => `<li style="--c:${t.c}"><b>${t.m}</b>：${t.todo}<small>気をつけること：${t.care}</small></li>`).join('');
+
+  function show(me, Y) {
+    const [k, yomi, tatoe] = KAN[me];
+    const yk = yearKan(Y), yt = T[theme(me, yk)];
+    const months = monthKans(Y).map((mk, i) => ({ i, mk, key: theme(me, mk) }));
+    const curM = (thisY === Y) ? now.getUTCMonth() : -1;
+
+    $('summary').innerHTML = `
+      <div class="me"><span class="k" style="background:${COLOR[gyoOf(me)]}">${k}</span>
+        <p>あなたの日干は <b>${k}（${yomi}）＝${tatoe}</b>（${gyoOf(me)}）。<br>${Y}年の経営カレンダーをつくりました。</p></div>
+      <div class="yearbox" style="background:${yt.c}"><small>${Y}年（立春から）は</small><b>${yt.y}</b><small>年の干：${KAN[yk][0]}（${KAN[yk][1]}）＝${KAN[yk][2]}</small></div>`;
+
+    const used = [...new Set(months.map(x => x.key))];
+    $('calCard').innerHTML = `<h3>${Y}年 12か月のテーマ</h3>
+      <div class="cal">${months.map(x => `<div class="m${x.i === curM ? ' now' : ''}" style="background:${T[x.key].c}">
+        <span class="n">${x.i + 1}月</span><small>${SETSU[x.i]}ごろ〜</small><b>${T[x.key].m.replace('月', '')}</b><small>${KAN[x.mk][0]}の月</small></div>`).join('')}</div>
+      <div class="legend">${used.map(key => `<span style="--c:${T[key].c}">${T[key].m}</span>`).join('')}</div>`;
+
+    const group = key => months.filter(x => x.key === key).map(x => (x.i + 1) + '月');
+    $('detail').innerHTML = `<h3>月ごとに、何を入れるか</h3><ul class="list">${Object.keys(T).filter(key => group(key).length).map(key =>
+      `<li style="--c:${T[key].c}"><b>${T[key].m}：${group(key).join('・')}</b><br>${T[key].todo}<small>気をつけること：${T[key].care}</small></li>`).join('')}</ul>`;
+
+    const attack = group('hasshin').concat(group('seika'));
+    const keep = group('sekinin').concat(group('manabi'));
+    $('plan').innerHTML = `<h3>カレンダーの使い方（命・相・卜）</h3>
+      <ol class="tips">
+        <li><b>命</b>：大きな勝負（新商品・値上げ・大型営業）は <b>${attack.length ? attack.join('・') : '「出す月」「取る月」'}</b> に置く。仕組みづくりや研修は <b>${keep.length ? keep.join('・') : '「固める月」「蓄える月」'}</b> に。</li>
+        <li><b>相</b>：月の初めに、自分と幹部の顔色・声・動きを見て、予定どおり攻めてよいかを確かめる。</li>
+        <li><b>卜</b>：迷った月は、<a href="boku.html">迷ったときの一枚</a> を引いて、本音を確かめてから決める。</li>
+        <li><b>人</b>：自分が「固める月」でも、チームに攻めの色の人がいれば任せられる。<a href="team.html">チームの五行バランス</a> も一緒に。</li>
+      </ol>`;
+
+    track('check_done', { tool: 'calendar', result: `${Y}:${yt.y}` });
+    const url = location.origin + location.pathname;
+    const text = `わたしの${Y}年は「${yt.y}」。攻める月は${attack.length ? attack.slice(0, 4).join('・') : 'ひみつ'}でした。あなたの経営カレンダーは？ #経営と陰陽五行`;
+    $('shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+    $('shareLine').href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+    $('shareX').onclick = () => track('share', { tool: 'calendar', method: 'x' });
+    $('shareLine').onclick = () => track('share', { tool: 'calendar', method: 'line' });
+    $('more').onclick = () => track('more_click', { tool: 'calendar' });
+    $('copy').onclick = () => {
+      track('share', { tool: 'calendar', method: 'copy' });
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+        .then(() => { $('copy').textContent = 'コピーしました'; })
+        .catch(() => { prompt('このリンクをコピーしてください', url); });
+    };
+    $('result').hidden = false;
+    $('summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $('f').addEventListener('submit', e => { e.preventDefault(); show(dayKan(+$('y').value, +$('m').value, +$('d').value), +$('cy').value); });
+  $('again').addEventListener('click', () => { $('result').hidden = true; $('copy').textContent = 'リンクをコピー'; $('f').scrollIntoView({ behavior: 'smooth' }); });
+  window.__cal = { dayKan, yearKan, monthKans, theme };
+})();
+</script>
+</body>
+</html>
