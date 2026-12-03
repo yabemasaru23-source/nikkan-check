@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陰陽五行 仕組み度チェック ― あなたの会社は「知るだけ」？「仕組み化」？｜経営と陰陽五行</title>
+<meta name="description" content="10の質問に答えるだけで、陰陽五行を経営の「仕組み」として使えているかがわかる無料チェック。足りないところと、年・月・週の回し方がわかります。">
+<link rel="canonical" href="https://yabemasaru23-source.github.io/nikkan-check/shikumi.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="陰陽五行 仕組み度チェック ― 知るだけ？使い始め？仕組み化？">
+<meta property="og:description" content="10問で、陰陽五行を経営の仕組みとして回せているかがわかる無料チェック。">
+<meta property="og:url" content="https://yabemasaru23-source.github.io/nikkan-check/shikumi.html">
+<meta property="og:image" content="https://yabemasaru23-source.github.io/nikkan-check/ogp-shikumi.png">
+<meta property="og:site_name" content="営業革命！売上倍増コンテンツ集">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script src="analytics.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;900&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f1f8; --paper: #ffffff; --ink: #241f2d; --ink-soft: #625a6e; --line: #e2dcea;
+  --mura: #5b2a86; --mura-d: #3c1a5b; --mura-soft: #ece3f5; --lime: #d6f25a;
+  --mincho: "Zen Old Mincho", "Yu Mincho", serif;
+  --gothic: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--gothic); font-size: 17px; line-height: 1.85; }
+.wrap { max-width: 700px; margin: 0 auto; padding: 0 16px 64px; }
+header { text-align: center; padding: 36px 0 8px; }
+.kicker { display: inline-block; padding: 4px 16px; border-radius: 999px; background: var(--mura); color: #fff; font-weight: 900; font-size: .85rem; letter-spacing: .1em; }
+h1 { font-family: var(--mincho); font-weight: 900; font-size: clamp(1.7rem, 6.5vw, 2.4rem); line-height: 1.4; margin: 14px 0 8px; }
+h1 em { font-style: normal; color: var(--mura); background: linear-gradient(transparent 62%, var(--lime) 62%); }
+.lead { color: var(--ink-soft); margin: 0 0 24px; }
+.form { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px; }
+.q { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.q:last-of-type { border-bottom: 0; }
+.q p { margin: 0 0 8px; font-weight: 700; }
+.q p i { font-style: normal; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--mura); color: #fff; font-size: .8rem; margin-right: 6px; }
+.yn { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.yn label { position: relative; }
+.yn input { position: absolute; opacity: 0; }
+.yn span { display: block; text-align: center; padding: 8px; border-radius: 10px; border: 2px solid var(--line); font-weight: 900; cursor: pointer; }
+.yn input:checked + span { background: var(--mura); border-color: var(--mura); color: #fff; }
+.yn input:focus-visible + span { outline: 3px solid #2e5aa8; outline-offset: 2px; }
+.go { margin-top: 18px; width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 900; font-size: 1.15rem; padding: 15px; border-radius: 999px; background: var(--mura); color: #fff; box-shadow: 0 5px 0 var(--mura-d); }
+.go:active { transform: translateY(2px); box-shadow: 0 3px 0 var(--mura-d); }
+.msg { color: #b3261e; font-weight: 700; text-align: center; margin: 10px 0 0; min-height: 1em; }
+.privacy { font-size: .78rem; color: var(--ink-soft); margin: 8px 0 0; text-align: center; }
+.result { margin-top: 28px; }
+.result[hidden] { display: none; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 22px 18px; margin-bottom: 16px; }
+h3 { font-family: var(--mincho); font-weight: 900; font-size: 1.25rem; margin: 0 0 12px; }
+.score { text-align: center; }
+.score .lv { display: inline-block; background: var(--lime); color: var(--mura-d); font-weight: 900; padding: 4px 16px; border-radius: 999px; }
+.score h2 { font-family: var(--mincho); font-weight: 900; font-size: 2rem; margin: 10px 0 4px; }
+.score .num { font-size: 3rem; font-weight: 900; color: var(--mura); line-height: 1; }
+.score .num small { font-size: 1rem; color: var(--ink-soft); }
+.meter { height: 14px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 12px 0; }
+.meter div { height: 100%; background: linear-gradient(90deg, var(--mura), #a05ad6); border-radius: 999px; transition: width .6s; }
+.score p { margin: 0; color: var(--ink-soft); }
+.todo { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.todo li { background: var(--mura-soft); border-radius: 12px; padding: 10px 12px; }
+.todo a { color: var(--mura); font-weight: 900; }
+.routine { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.routine li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: start; }
+.routine b { background: var(--mura); color: #fff; text-align: center; border-radius: 10px; padding: 4px 0; font-size: .9rem; }
+.routine a { color: var(--mura); font-weight: 900; }
+.share { display: flex; gap: 10px; flex-wrap: wrap; }
+.share a, .share button { flex: 1; min-width: 140px; text-align: center; text-decoration: none; font: inherit; font-weight: 900; padding: 12px; border-radius: 999px; border: 0; cursor: pointer; color: #fff; }
+.share .x { background: #111; } .share .line { background: #06C755; } .share .copy { background: var(--ink-soft); }
+.next { text-align: center; }
+.next a { display: inline-block; margin: 4px 8px; color: var(--mura); font-weight: 900; }
+.again { display: block; margin: 0 auto; background: none; border: 0; color: var(--ink-soft); text-decoration: underline; font: inherit; cursor: pointer; }
+footer { text-align: center; font-size: .8rem; color: var(--ink-soft); padding: 20px 16px 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">経営と陰陽五行 ｜ 無料チェック 第8弾</span>
+    <h1>陰陽五行、<br><em>仕組み</em>になってますか？</h1>
+    <p class="lead">10の質問に「はい・いいえ」で答えるだけ。<br>あなたの会社が「知るだけ」か「仕組み化」できているかがわかります。</p>
+  </header>
+
+  <form class="form" id="f"><div id="qs"></div>
+    <button class="go" type="submit">仕組み度を調べる</button>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <p class="privacy">答えは、このページの中だけで計算します。どこにも送られません。</p>
+  </form>
+
+  <div class="result" id="result" hidden aria-live="polite">
+    <div class="card score" id="score"></div>
+    <div class="card" id="todoCard"></div>
+    <div class="card">
+      <h3>仕組みとして回す「年・月・週」のルーティン</h3>
+      <ul class="routine">
+        <li><b>年に1回</b><span>12月に、来年の <a href="calendar.html">経営カレンダー</a> と <a href="nen.html">3年の巡り</a> を出す。勝負の月を先に決める。</span></li>
+        <li><b>半年に1回</b><span>人の入れかわりのたびに <a href="team.html">チームの五行バランス</a> を見直す。足りない色の役割をだれが持つか決める。</span></li>
+        <li><b>月の初め</b><span>自分と幹部の顔色・声・動き（相）を見て、今月の攻め・守りを最終判断する。</span></li>
+        <li><b>商談の前</b><span>お客さまのタイプで <a href="eigyo.html">決めゼリフ・しぐさ</a> を確かめる。</span></li>
+        <li><b>迷ったとき</b><span><a href="boku.html">迷ったときの一枚</a> を引いて、本音を確かめてから決める。</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>結果をシェアする</h3>
+      <div class="share">
+        <a class="x" id="shareX" target="_blank" rel="noopener">Xでシェア</a>
+        <a class="line" id="shareLine" target="_blank" rel="noopener">LINEで送る</a>
+        <button class="copy" type="button" id="copy">リンクをコピー</button>
+      </div>
+    </div>
+    <div class="card next">
+      <h3>ぜんぶの道具</h3>
+      <a href="./">日干チェック</a><a href="aisho.html">右腕との相性</a><a href="nen.html">3年の巡り</a><a href="calendar.html">経営カレンダー</a><a href="team.html">チームの五行バランス</a><a href="eigyo.html">決めゼリフ</a><a href="boku.html">迷ったときの一枚</a><br>
+      <a href="https://note.com/lucky_panda5334/m/md9f7d3ee7413" id="more">連載「経営と陰陽五行」を読む →</a>
+    </div>
+    <button class="again" type="button" id="again">もう一度答える</button>
+  </div>
+</div>
+<footer>営業革命！売上倍増コンテンツ集 ｜ 経営と陰陽五行</footer>
+
+<script>
+(() => {
+  'use strict';
+  const track = (n, p) => { if (typeof window.qmTrack === 'function') window.qmTrack(n, p); };
+  const Q = [
+    ['自分の日干（生まれ持った持ち味）を知っている', 'まずは自分の持ち味から。', './', '日干チェック'],
+    ['右腕・幹部の日干を知っている', '一緒に働く人の持ち味を知ると、任せ方が変わります。', './', '日干チェック'],
+    ['右腕との「組み合わせの型」を知っている', 'アクセル型か、ブレーキ型か。役割分担の土台です。', 'aisho.html', '右腕との相性チェック'],
+    ['チームに足りない色（五行）を知っている', '足りない色がわかれば、だれが何を受け持つかが決まります。', 'team.html', 'チームの五行バランス'],
+    ['今年・来年が「攻める年」か「整える年」か知っている', '年の流れを知ると、大きな決断の時期を選べます。', 'nen.html', '3年の巡りチェック'],
+    ['来年の勝負を「取る月・出す月」に置いている', '同じ計画でも、置く月で進めやすさが変わります。', 'calendar.html', '経営カレンダー'],
+    ['月の初めに、自分と幹部の様子（相）を見ている', '顔色・声・動きを見る5分を、月初の会議に入れましょう。', '', ''],
+    ['迷ったときに、本音を確かめる方法を決めている', '迷う時間がいちばん高くつきます。決め方を決めておきましょう。', 'boku.html', '迷ったときの一枚'],
+    ['お客さまのタイプに合わせて、言葉を変えている', '同じ商品でも、刺さる一言はタイプでちがいます。', 'eigyo.html', '決めゼリフチェック'],
+    ['これらを会議・手帳など「決まった場」で使っている', '思い出したときに使うのではなく、使う日を決めるのが仕組みです。', '', ''],
+  ];
+  const LV = [
+    { max: 3, name: '知るだけ', head: 'まずは「知る」段階', line: '陰陽五行は、知っているだけでは経営に効きません。まずは自分と右腕の持ち味から、ひとつずつ使ってみましょう。' },
+    { max: 7, name: '使い始め', head: '道具は使えている段階', line: '道具は手元にそろってきました。あとは「いつ・どこで使うか」を決めて、思い出さなくても回るようにすると、仕組みになります。' },
+    { max: 10, name: '仕組み化', head: 'もう「仕組み」になっている', line: 'すばらしい。人の配置と時の配置が、会社の習慣になっています。幹部にも同じ使い方を広げて、社長がいなくても回る形をめざしましょう。' },
+  ];
+  const $ = id => document.getElementById(id);
+  $('qs').innerHTML = Q.map((q, i) => `<div class="q"><p><i>${i + 1}</i>${q[0]}</p><div class="yn">
+    <label><input type="radio" name="q${i}" value="1"><span>はい</span></label>
+    <label><input type="radio" name="q${i}" value="0"><span>いいえ</span></label></div></div>`).join('');
+
+  $('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const ans = Q.map((_, i) => { const c = document.querySelector(`input[name=q${i}]:checked`); return c ? +c.value : null; });
+    const miss = ans.findIndex(a => a === null);
+    if (miss >= 0) { $('msg').textContent = `${miss + 1}番の質問に答えてください`; document.querySelectorAll('.q')[miss].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    $('msg').textContent = '';
+    const n = ans.reduce((a, b) => a + b, 0);
+    const lv = LV.find(l => n <= l.max);
+    $('score').innerHTML = `<span class="lv">あなたの会社は</span><h2>${lv.name}</h2>
+      <div class="num">${n}<small> / 10</small></div><div class="meter"><div style="width:${n * 10}%"></div></div>
+      <p><b>${lv.head}</b><br>${lv.line}</p>`;
+    const no = Q.filter((_, i) => ans[i] === 0);
+    $('todoCard').innerHTML = no.length
+      ? `<h3>次にやること（${no.length}つ）</h3><ul class="todo">${no.slice(0, 5).map(q => `<li><b>${q[0]}</b><br>${q[1]}${q[2] ? `<br><a href="${q[2]}">→ ${q[3]}</a>` : ''}</li>`).join('')}</ul>`
+      : `<h3>次にやること</h3><p style="margin:0">すべて「はい」でした。次は、幹部ひとりひとりが同じように使えるように、やり方を社内で共有しましょう。</p>`;
+    track('check_done', { tool: 'shikumi', result: `${lv.name}:${n}` });
+    const url = location.origin + location.pathname;
+    const text = `うちの会社の陰陽五行「仕組み度」は ${n}/10 で「${lv.name}」でした。あなたの会社は？ #経営と陰陽五行`;
+    $('shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+    $('shareLine').href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+    $('shareX').onclick = () => track('share', { tool: 'shikumi', method: 'x' });
+    $('shareLine').onclick = () => track('share', { tool: 'shikumi', method: 'line' });
+    $('more').onclick = () => track('more_click', { tool: 'shikumi' });
+    $('copy').onclick = () => {
+      track('share', { tool: 'shikumi', method: 'copy' });
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+        .then(() => { $('copy').textContent = 'コピーしました'; })
+        .catch(() => { prompt('このリンクをコピーしてください', url); });
+    };
+    $('result').hidden = false;
+    $('score').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('again').addEventListener('click', () => { $('result').hidden = true; $('copy').textContent = 'リンクをコピー'; $('f').scrollIntoView({ behavior: 'smooth' }); });
+})();
+</script>
+</body>
+</html>
