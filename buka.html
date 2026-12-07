@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>部下のほめ方・叱り方チェック ― 誕生日でわかる10タイプ別の伸ばし方｜経営と陰陽五行</title>
+<meta name="description" content="部下の生年月日を選ぶだけで、響くほめ言葉・効く叱り方・言ってはいけない一言・伸びる任せ方がわかる無料チェック。あなたとの関係（育てる・支えられる・締めつけ注意など）も出ます。">
+<link rel="canonical" href="https://yabemasaru23-source.github.io/nikkan-check/buka.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="その叱り方、部下のタイプに合ってる？ ― ほめ方・叱り方チェック">
+<meta property="og:description" content="生年月日を選ぶだけで、響くほめ言葉・効く叱り方・NGワード・任せ方がわかる無料チェック。">
+<meta property="og:url" content="https://yabemasaru23-source.github.io/nikkan-check/buka.html">
+<meta property="og:image" content="https://yabemasaru23-source.github.io/nikkan-check/ogp-buka.png">
+<meta property="og:site_name" content="営業革命！売上倍増コンテンツ集">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script src="analytics.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;900&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eaf6f5; --paper: #ffffff; --ink: #1d2b2f; --ink-soft: #52646a; --line: #c4dedb;
+  --teal: #0c7c7a; --teal-d: #075654; --orange: #f2871f; --orange-soft: #fff1e2;
+  --ok: #0c7c7a; --ok-soft: #dff2f0; --ng: #c03430; --ng-soft: #f8e1dc;
+  --moku: #2d7a4a; --ka: #c03430; --do: #a87018; --kin: #5d6a7c; --sui: #2854a0;
+  --mincho: "Zen Old Mincho", "Yu Mincho", serif;
+  --gothic: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--gothic); font-size: 17px; line-height: 1.85; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 16px 64px; }
+header { text-align: center; padding: 36px 0 8px; }
+.kicker { display: inline-block; padding: 4px 16px; border-radius: 999px; background: var(--teal); color: #fff; font-weight: 900; font-size: .85rem; letter-spacing: .12em; }
+h1 { font-family: var(--mincho); font-weight: 900; font-size: clamp(1.6rem, 6.2vw, 2.4rem); line-height: 1.4; margin: 14px 0 8px; }
+h1 em { font-style: normal; color: var(--orange); }
+.lead { color: var(--ink-soft); margin: 0 0 24px; }
+.form { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 22px 18px; }
+.form p { margin: 0 0 10px; font-weight: 700; }
+.form p.opt { margin-top: 18px; }
+.form p.opt small { font-weight: 400; color: var(--ink-soft); }
+.selects { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+.selects label { display: grid; gap: 4px; font-size: .85rem; color: var(--ink-soft); }
+select { font: inherit; font-size: 1.1rem; padding: 10px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; }
+select:focus, button:focus-visible, a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.go { margin-top: 18px; width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 900; font-size: 1.15rem; padding: 15px; border-radius: 999px; background: var(--orange); color: #fff; box-shadow: 0 5px 0 #b45f0c; }
+.go:active { transform: translateY(2px); box-shadow: 0 3px 0 #b45f0c; }
+.privacy { font-size: .78rem; color: var(--ink-soft); margin: 12px 0 0; text-align: center; }
+.result { margin-top: 28px; }
+.result[hidden] { display: none; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px 20px; margin-bottom: 16px; }
+.card[hidden] { display: none; }
+.hero { text-align: center; border-top: 8px solid var(--c); }
+.hero .label { margin: 0; font-weight: 700; color: var(--ink-soft); }
+.kan { display: grid; place-items: center; width: 110px; height: 110px; margin: 10px auto; border-radius: 18px; background: var(--c); color: #fff; font-family: var(--mincho); font-weight: 900; font-size: 76px; line-height: 1; }
+.hero h2 { font-family: var(--mincho); font-weight: 900; font-size: 1.7rem; margin: 0; color: var(--c); }
+.hero .type { display: inline-block; margin: 8px 0 10px; background: var(--ink); color: #fff; font-weight: 900; border-radius: 999px; padding: 2px 14px; font-size: .9rem; }
+.hero p.ess { margin: 0; color: var(--ink-soft); text-align: left; }
+h3 { font-family: var(--mincho); font-weight: 900; font-size: 1.25rem; margin: 0 0 12px; }
+h3 + p { margin-top: 0; }
+.say { border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; font-weight: 700; }
+.say.ok { background: var(--ok-soft); border-left: 6px solid var(--ok); }
+.say.ng { background: var(--ng-soft); border-left: 6px solid var(--ng); }
+.say small { display: block; font-weight: 400; color: var(--ink-soft); font-size: .85rem; }
+.tip { background: var(--orange-soft); border-left: 6px solid var(--orange); border-radius: 12px; padding: 10px 14px; margin: 0; }
+.rel { text-align: center; }
+.rel .badge { display: inline-block; background: var(--teal); color: #fff; font-weight: 900; border-radius: 999px; padding: 4px 16px; margin-bottom: 8px; }
+.rel .pair { font-family: var(--mincho); font-weight: 900; font-size: 1.3rem; margin: 0 0 6px; }
+.rel p { text-align: left; margin: 8px 0 0; }
+.locked { background: #fff7e0; border: 2px dashed #e0b23c; }
+.locked p { margin: 0; }
+.locked b.t { display: block; font-family: var(--mincho); font-size: 1.15rem; margin-bottom: 6px; }
+.share { display: flex; gap: 10px; flex-wrap: wrap; }
+.share a, .share button { flex: 1; min-width: 140px; text-align: center; text-decoration: none; font: inherit; font-weight: 900; padding: 12px; border-radius: 999px; border: 0; cursor: pointer; color: #fff; }
+.share .x { background: #111; } .share .line { background: #06C755; } .share .copy { background: var(--ink-soft); }
+.links { text-align: center; }
+.links a { display: inline-block; margin: 4px 8px; color: var(--teal); font-weight: 900; }
+.again { display: block; margin: 0 auto; background: none; border: 0; color: var(--ink-soft); text-decoration: underline; font: inherit; cursor: pointer; }
+.note-s { font-size: .78rem; color: var(--ink-soft); line-height: 1.7; }
+footer { text-align: center; font-size: .8rem; color: var(--ink-soft); padding: 20px 16px 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">場面別編 ｜ 部下を伸ばす（無料）</span>
+    <h1>その叱り方、<br><em>部下のタイプ</em>に合ってる？</h1>
+    <p class="lead">同じ言葉で、伸びる部下と、しぼむ部下がいます。<br>部下の生年月日を選ぶだけで、<b>響くほめ言葉・効く叱り方・言ってはいけない一言・任せ方</b>が出ます。</p>
+  </header>
+
+  <form class="form" id="f">
+    <p>部下の生年月日を選んでください</p>
+    <div class="selects">
+      <label>年<select id="y"></select></label>
+      <label>月<select id="m"></select></label>
+      <label>日<select id="d"></select></label>
+    </div>
+    <p class="opt">あなた（上司）の生年月日 <small>※入れると、2人の関係もわかります（なくてもOK）</small></p>
+    <div class="selects">
+      <label>年<select id="by"></select></label>
+      <label>月<select id="bm"></select></label>
+      <label>日<select id="bd"></select></label>
+    </div>
+    <button class="go" type="submit">伸ばし方を見る</button>
+    <p class="privacy">入力した生年月日は、このページの中だけで計算します。どこにも送られません。<br>部下の生年月日は、ご本人の了解のうえでお使いください。</p>
+  </form>
+
+  <div class="result" id="result" hidden aria-live="polite">
+    <div class="card hero" id="hero"></div>
+    <div class="card" id="praise"></div>
+    <div class="card" id="scold"></div>
+    <div class="card" id="task"></div>
+    <div class="card rel" id="rel" hidden></div>
+    <div class="card locked">
+      <p><b class="t">🔒 この先は「総合版」で</b>命式アプリには、このほかに<br>
+      ・<b>この部下が伸びる年・つまずきやすい年</b><br>
+      ・<b>命式全体から見た、向いている持ち場と昇格のタイミング</b><br>
+      ・<b>上司と部下の組み合わせ別の、関わり方のさじ加減</b><br>
+      までが入っています。いま、全部をまとめて学べる仕組みを準備しています。</p>
+      <p style="margin-top:10px"><a id="more" href="#" style="color:var(--teal);font-weight:900">連載マガジンで最新情報を受け取る ▶</a></p>
+    </div>
+    <div class="card">
+      <h3>結果をシェアする</h3>
+      <div class="share">
+        <a class="x" id="shareX" target="_blank" rel="noopener">Xでシェア</a>
+        <a class="line" id="shareLine" target="_blank" rel="noopener">LINEで送る</a>
+        <button class="copy" type="button" id="copy">リンクをコピー</button>
+      </div>
+      <p class="note-s" style="margin-top:12px">シェアされるのはタイプ名だけです。生年月日は送られません。</p>
+    </div>
+    <div class="card links">
+      <a href="./">日干チェック</a><a href="aisho.html">右腕との相性チェック</a><a href="nen.html">年の巡りチェック</a><a href="eigyo.html">決めゼリフチェック</a><a href="boku.html">迷ったときの一枚</a><a href="team.html">チームの五行バランス</a><a href="calendar.html">経営カレンダー</a><a href="shikumi.html">仕組み度チェック</a><br>
+      <a href="https://note.com/lucky_panda5334/m/md9f7d3ee7413">連載「経営と陰陽五行」を読む →</a>
+    </div>
+    <button class="again" type="button" id="again">別の部下で調べる</button>
+  </div>
+
+  <p class="note-s" style="margin-top:28px">※ 日干は生まれた日の「日柱」のいちばん上の字です。夜11時以降に生まれた方は、考え方によって翌日の字で見ることもあります。<br>※ タイプは「入り口」です。決めつけず、目の前の部下の反応をいちばん大切にしてください。</p>
+</div>
+<footer>営業革命！売上倍増コンテンツ集 ｜ 経営と陰陽五行</footer>
+
+<script>
+(() => {
+  'use strict';
+  const MORE_URL = 'https://note.com/lucky_panda5334/m/md9f7d3ee7413';   // 総合版のLPができたら差し替える
+  const track = (...a) => { if (typeof window.qmTrack === 'function') window.qmTrack(...a); };
+  // 日干 = (1970-01-01 からの日数 + 7) mod 10（教材の検証用エンジンと 1900〜2050 年の全日付で一致を確認ずみ）
+  const dayKan = (y, m, d) => (((Math.floor(Date.UTC(y, m - 1, d) / 864e5) + 7) % 10) + 10) % 10;
+  const KAN = [['甲','きのえ','大樹'],['乙','きのと','草花'],['丙','ひのえ','太陽'],['丁','ひのと','灯火'],['戊','つちのえ','大山'],
+               ['己','つちのと','田畑'],['庚','かのえ','刀剣'],['辛','かのと','宝石'],['壬','みずのえ','大海'],['癸','みずのと','雨露']];
+  const ORDER = ['木','火','土','金','水'];
+  const COLOR = { 木:'var(--moku)', 火:'var(--ka)', 土:'var(--do)', 金:'var(--kin)', 水:'var(--sui)' };
+  // 10タイプ別の伸ばし方（五行の性質から組み立てたオリジナル）
+  const D = {
+    甲: { type:'まっすぐ伸びる柱タイプ', ess:'責任感が強く、任されるほど伸びる人。筋の通らないことが苦手で、プライドも高めです。',
+      praise:['この件は、あなたが柱だ','筋が通っていて、わかりやすい'], scold:'1対1で、理由と筋道を示して短く。最後に「次はどうする？」と本人に決めさせます。',
+      ng:[['言われたとおりにやって','自分で決める余地を奪われると、一気にやる気が落ちます'],['〇〇さんを見習って','人と比べられるのがいちばん堪えます']],
+      task:'最初から最後まで、1本まるごと任せる。途中で口を出さず、節目の報告だけもらいます。' },
+    乙: { type:'つながりで伸びる協調タイプ', ess:'まわりと合わせるのが上手で、しなやかに粘れる人。ひとりにされると不安になりやすい面もあります。',
+      praise:['あなたがいると、場がまとまる','細かいところまで気づいてくれて助かった'], scold:'責める口調ではなく「どうしたら一緒にうまくいくか」の相談の形で。やわらかく、でも曖昧にしないこと。',
+      ng:[['それくらい、ひとりで考えて','突き放されたと感じ、相談しなくなります'],['（人前での強い叱責）','萎縮して、本音を言わなくなります']],
+      task:'相談相手をひとりつけて、チームで任せる。人と人をつなぐ役で力を発揮します。' },
+    丙: { type:'まわりを照らす太陽タイプ', ess:'明るく、熱で人を動かせる人。注目されると燃え、放っておかれると火が弱まります。',
+      praise:['みんな、〇〇さんのおかげだ（人前で）','あなたの熱で、チームが動いた'], scold:'短く、カラッと。言ったら引きずらず、最後に「期待してるよ」とひとこと添えます。',
+      ng:[['（反応しない・無視する）','叱られるより、見てもらえないほうが堪えます'],['目立たず、地味にやって','持ち味の熱を消してしまいます']],
+      task:'旗振り役・発表役・新しいことの立ち上げ。人前に出る仕事で伸びます。' },
+    丁: { type:'一点を照らす灯火タイプ', ess:'繊細で集中力があり、人の気持ちや細かな変化によく気づく人。言葉を深く受け止めます。',
+      praise:['あの一言、よく気づいたね（1対1で）','あなたの見立ては、いつも深い'], scold:'静かな場所で、1対1で。人柄ではなく「行動」だけに絞って伝えます。',
+      ng:[['（大勢の前での叱責）','長く心に残り、灯りが消えてしまいます'],['考えすぎだよ','いちばんの強みを否定されたと感じます']],
+      task:'1つのテーマを深く掘る役・品質の番人。じっくり取り組める環境で光ります。' },
+    戊: { type:'どっしり支える大山タイプ', ess:'安定感があり、まわりから頼られる人。急な変化は苦手ですが、一度決めたことはやり抜きます。',
+      praise:['あなたがいるから、安心して任せられる','ブレないところが頼りになる'], scold:'事実と数字で、落ち着いて。その場で答えを迫らず、考える時間を渡します。',
+      ng:[['今すぐ決めて','急かされると、かえって動けなくなります'],['（昨日と違う指示）','方針がころころ変わると、信頼が崩れます']],
+      task:'長く続く土台づくり・仕組みの管理。守りの要として置くと安定します。' },
+    己: { type:'人を育てる田畑タイプ', ess:'面倒見がよく、段取り上手な人。人や仕事をコツコツ育て、現場を回す力があります。',
+      praise:['後輩がよく育ったね','あなたの段取りで、現場が回っている'], scold:'「どこを・どう直すか」の手順まで一緒に示します。具体的なほど素直に受け取ります。',
+      ng:[['細かいことはいいから','大切にしている丁寧さを否定されたと感じます'],['（結果だけ見て、過程を見ない）','見えない努力が多いタイプなので、報われなさを感じます']],
+      task:'新人の育成役・現場の段取り役。人を育てる仕事を任せると、本人も伸びます。' },
+    庚: { type:'決めて切りひらく刀剣タイプ', ess:'決断が早く、正義感の強い人。ハッキリしたことを好み、遠回しな言い方にはいら立ちます。',
+      praise:['決断が早くて助かった','あなたのひと押しで、前に進んだ'], scold:'遠回しにせず、結論からズバッと。そのうえで、立て直し方は本人に決めさせます。',
+      ng:[['まあ、悪くはないけど…','あいまいな評価は、ごまかされたと感じます'],['（遠回しな注意）','何を言いたいのかわからず、反発を生みます']],
+      task:'立て直し・改革・むずかしい交渉。切りこみ役として前線に置きます。' },
+    辛: { type:'磨かれて光る宝石タイプ', ess:'美意識が高く、仕上がりにこだわる人。プライドがあり、雑に扱われることを嫌います。',
+      praise:['仕上がりがきれいだ','さすがのセンスだね'], scold:'先に「あなたならここまでできる」という期待を伝え、届かなかった点だけを指摘します。人前は避けます。',
+      ng:[['雑でいいから、早く','こだわりを踏みにじられたと感じます'],['〇〇さんのほうがうまい','比べられると、深く傷つきます']],
+      task:'品質・デザイン・お客さまの顔になる仕事。磨きがいのある仕事で輝きます。' },
+    壬: { type:'大きく動く大海タイプ', ess:'発想のスケールが大きく、行動力のある人。細かく管理されると、息苦しくなります。',
+      praise:['発想のスケールが大きい','あなたの行動力で、道が開けた'], scold:'ルールの理由を「大きな目的」から説明します。細かい点を並べたてないこと。',
+      ng:[['前例がないから、ダメ','可能性を閉ざされると、外へ出ていきます'],['（毎日の細かすぎる報告の要求）','自由を奪われると、力が出ません']],
+      task:'新規事業・外との連携。ゴールだけ決めて、やり方は任せます。' },
+    癸: { type:'しみこむ知恵の雨露タイプ', ess:'観察力と知性のある人。表には出にくいけれど、静かに全体を見ています。',
+      praise:['よく調べてくれたね','あなたの分析で、見えてきた'], scold:'感情的にならず、理由と背景を説明します。そのあと、本人の考えを聞きます。',
+      ng:[['理屈はいいから、やって','考える力を軽く扱われたと感じます'],['（どなる・感情的に叱る）','心を閉ざし、静かに離れていきます']],
+      task:'調査・企画・参謀役。考える時間と材料を渡すと、深い答えを出します。' }
+  };
+  // 上司と部下の関係（五行の相生・相剋）
+  const REL = {
+    same: ['似た者どうし', '同じ五行です。わかり合いやすい反面、同じところでつまずきます。自分にない視点を、わざと聞きにいくようにしましょう。'],
+    gen:  ['あなたが育てる関係', 'あなたの五行が、部下の五行を生み出します（相生）。自然と面倒を見られる関係です。ただし、手をかけすぎると甘えが出るので、任せる場面を意識してつくりましょう。'],
+    genby:['部下に支えられる関係', '部下の五行が、あなたの五行を生み出します（相生）。部下が自然とあなたを支えてくれる関係です。支えられっぱなしにならないよう、感謝とほめ言葉を言葉にして返しましょう。'],
+    ctl:  ['締めつけに注意の関係', 'あなたの五行が、部下の五行をおさえます（相剋）。あなたの何気ないひとことが、部下には強く響きます。叱るときは、いつもより一段やわらかく。ほめる回数を意識して増やしましょう。'],
+    ctlby:['部下に引きしめられる関係', '部下の五行が、あなたの五行をおさえます（相剋）。部下の指摘が耳に痛く感じやすい関係です。でも、その指摘はあなたのブレーキ役。「言ってくれてありがとう」と受け止めると、最強の右腕になります。']
+  };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  const opt = (sel, from, to, val, suf, blank) => { sel.innerHTML = ''; if (blank) sel.add(new Option('—', '')); for (let i = from; i <= to; i++) sel.add(new Option(i + suf, i, false, i === val)); };
+  const daysIn = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+  opt($('y'), 1900, 2050, 1995, '年'); opt($('m'), 1, 12, 1, '月');
+  opt($('by'), 1900, 2050, null, '年', true); opt($('bm'), 1, 12, null, '月', true); opt($('bd'), 1, 31, null, '日', true);
+  const fill = () => { const n = daysIn(+$('y').value, +$('m').value); opt($('d'), 1, n, Math.min(+$('d').value || 1, n), '日'); };
+  const fillB = () => { const y = +$('by').value || 2000, m = +$('bm').value || 1, cur = +$('bd').value || null, n = daysIn(y, m); opt($('bd'), 1, n, cur && Math.min(cur, n), '日', true); };
+  fill(); $('y').addEventListener('change', fill); $('m').addEventListener('change', fill);
+  $('by').addEventListener('change', fillB); $('bm').addEventListener('change', fillB);
+  $('more').href = MORE_URL;
+  $('more').addEventListener('click', () => track('more_click', { tool: 'buka' }));
+  const g5 = i => Math.floor(i / 2);   // 0木 1火 2土 3金 4水
+  function relation(boss, sub) {
+    const a = g5(boss), b = g5(sub);
+    if (a === b) return 'same';
+    if ((a + 1) % 5 === b) return 'gen';
+    if ((b + 1) % 5 === a) return 'genby';
+    if ((a + 2) % 5 === b) return 'ctl';
+    return 'ctlby';
+  }
+
+  function show(i, boss) {
+    const [k, yomi, tatoe] = KAN[i], g = ORDER[g5(i)], p = D[k];
+    $('result').style.setProperty('--c', COLOR[g]);
+    $('hero').innerHTML = `<p class="label">この部下の日干は</p><div class="kan">${k}</div>
+      <h2>${k}（${yomi}）＝${tatoe}</h2><span class="type">${esc(p.type)}</span>
+      <p class="ess">${esc(p.ess)}</p>`;
+    $('praise').innerHTML = `<h3>響くほめ言葉</h3>${p.praise.map(t => `<div class="say ok">「${esc(t)}」</div>`).join('')}`;
+    $('scold').innerHTML = `<h3>効く叱り方</h3><p class="tip">${esc(p.scold)}</p>
+      <h3 style="margin-top:20px">言ってはいけない一言</h3>
+      ${p.ng.map(([t, why]) => `<div class="say ng">${t.startsWith('（') ? esc(t) : '「' + esc(t) + '」'}<small>${esc(why)}</small></div>`).join('')}`;
+    $('task').innerHTML = `<h3>伸びる任せ方</h3><p style="margin:0">${esc(p.task)}</p>`;
+    if (boss != null) {
+      const r = REL[relation(boss, i)], bk = KAN[boss];
+      $('rel').innerHTML = `<h3>あなたとこの部下の関係</h3><span class="badge">${esc(r[0])}</span>
+        <p class="pair">あなた ${bk[0]}（${bk[2]}）× 部下 ${k}（${tatoe}）</p><p>${esc(r[1])}</p>
+        <p style="margin-top:10px"><a href="aisho.html" style="color:var(--teal);font-weight:900">右腕との相性を、もっとくわしく見る →</a></p>`;
+      $('rel').hidden = false;
+    } else $('rel').hidden = true;
+    track('check_done', { tool: 'buka', result: k + '_' + tatoe });
+    const url = location.origin + location.pathname;
+    const text = `部下の誕生日で、効くほめ方・叱り方が変わる。${tatoe}タイプに響くのは「${p.praise[0]}」 #経営と陰陽五行`;
+    $('shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+    $('shareLine').href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+    $('shareX').onclick = () => track('share', { tool: 'buka', method: 'x' });
+    $('shareLine').onclick = () => track('share', { tool: 'buka', method: 'line' });
+    $('copy').onclick = () => {
+      track('share', { tool: 'buka', method: 'copy' });
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+        .then(() => { $('copy').textContent = 'コピーしました'; })
+        .catch(() => { prompt('このリンクをコピーしてください', url); });
+    };
+    $('result').hidden = false;
+    $('hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const by = +$('by').value, bm = +$('bm').value, bd = +$('bd').value;
+    const boss = by && bm && bd ? dayKan(by, bm, bd) : null;
+    show(dayKan(+$('y').value, +$('m').value, +$('d').value), boss);
+  });
+  $('again').addEventListener('click', () => { $('result').hidden = true; $('copy').textContent = 'リンクをコピー'; $('f').scrollIntoView({ behavior: 'smooth' }); });
+})();
+</script>
+</body>
+</html>
