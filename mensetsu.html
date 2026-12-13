@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>面接官の「見立てのくせ」チェック ― あなたは、自分に似た人ばかり採っていない？｜経営と陰陽五行</title>
+<meta name="description" content="面接官（あなた）の生年月日を選ぶだけで、高く評価しがちな人・見落としがちな人・面接で使える「逆の質問」・一緒に面接に入るとよい相棒の色がわかる無料チェック。候補者を生年月日で選ぶためのものではありません。">
+<link rel="canonical" href="https://yabemasaru23-source.github.io/nikkan-check/mensetsu.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="あなたの面接、「自分に似た人」ばかり採っていない？ ― 面接官のくせチェック">
+<meta property="og:description" content="生年月日を選ぶだけで、あなたが見落としがちな人と、面接で使える「逆の質問」がわかる無料チェック。">
+<meta property="og:url" content="https://yabemasaru23-source.github.io/nikkan-check/mensetsu.html">
+<meta property="og:image" content="https://yabemasaru23-source.github.io/nikkan-check/ogp-mensetsu.png">
+<meta property="og:site_name" content="営業革命！売上倍増コンテンツ集">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script src="analytics.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;900&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fbeff1; --paper: #ffffff; --ink: #2a2326; --ink-soft: #64575c; --line: #ead0d6;
+  --teal: #2f2a2c; --teal-d: #171415; --orange: #d6456a; --orange-soft: #fde6ec;
+  --ok: #2d7a4a; --ok-soft: #dcefe2; --ng: #c03430; --ng-soft: #f8e1dc;
+  --moku: #2d7a4a; --ka: #c03430; --do: #a87018; --kin: #5d6a7c; --sui: #2854a0;
+  --mincho: "Zen Old Mincho", "Yu Mincho", serif;
+  --gothic: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--gothic); font-size: 17px; line-height: 1.85; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 16px 64px; }
+header { text-align: center; padding: 36px 0 8px; }
+.kicker { display: inline-block; padding: 4px 16px; border-radius: 999px; background: var(--teal); color: #fff; font-weight: 900; font-size: .85rem; letter-spacing: .12em; }
+h1 { font-family: var(--mincho); font-weight: 900; font-size: clamp(1.6rem, 6.2vw, 2.4rem); line-height: 1.4; margin: 14px 0 8px; }
+h1 em { font-style: normal; color: var(--orange); }
+.lead { color: var(--ink-soft); margin: 0 0 24px; }
+.form { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 22px 18px; }
+.form p { margin: 0 0 10px; font-weight: 700; }
+.form p.opt { margin-top: 18px; }
+.form p.opt small { font-weight: 400; color: var(--ink-soft); }
+.selects { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+.selects label { display: grid; gap: 4px; font-size: .85rem; color: var(--ink-soft); }
+select { font: inherit; font-size: 1.1rem; padding: 10px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; }
+select:focus, button:focus-visible, a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.go { margin-top: 18px; width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 900; font-size: 1.15rem; padding: 15px; border-radius: 999px; background: var(--orange); color: #fff; box-shadow: 0 5px 0 #9c2a48; }
+.go:active { transform: translateY(2px); box-shadow: 0 3px 0 #9c2a48; }
+.privacy { font-size: .78rem; color: var(--ink-soft); margin: 12px 0 0; text-align: center; }
+.result { margin-top: 28px; }
+.result[hidden] { display: none; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px 20px; margin-bottom: 16px; }
+.card[hidden] { display: none; }
+.hero { text-align: center; border-top: 8px solid var(--c); }
+.hero .label { margin: 0; font-weight: 700; color: var(--ink-soft); }
+.kan { display: grid; place-items: center; width: 110px; height: 110px; margin: 10px auto; border-radius: 18px; background: var(--c); color: #fff; font-family: var(--mincho); font-weight: 900; font-size: 76px; line-height: 1; }
+.hero h2 { font-family: var(--mincho); font-weight: 900; font-size: 1.7rem; margin: 0; color: var(--c); }
+.hero .type { display: inline-block; margin: 8px 0 10px; background: var(--ink); color: #fff; font-weight: 900; border-radius: 999px; padding: 2px 14px; font-size: .9rem; }
+.hero p.ess { margin: 0; color: var(--ink-soft); text-align: left; }
+h3 { font-family: var(--mincho); font-weight: 900; font-size: 1.25rem; margin: 0 0 12px; }
+h3 + p { margin-top: 0; }
+.say { border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; font-weight: 700; }
+.say.ok { background: var(--ok-soft); border-left: 6px solid var(--ok); }
+.say.ng { background: var(--ng-soft); border-left: 6px solid var(--ng); }
+.say small { display: block; font-weight: 400; color: var(--ink-soft); font-size: .85rem; }
+.tip { background: var(--orange-soft); border-left: 6px solid var(--orange); border-radius: 12px; padding: 10px 14px; margin: 0; }
+.rel { text-align: center; }
+.rel .badge { display: inline-block; background: var(--teal); color: #fff; font-weight: 900; border-radius: 999px; padding: 4px 16px; margin-bottom: 8px; }
+.rel .pair { font-family: var(--mincho); font-weight: 900; font-size: 1.3rem; margin: 0 0 6px; }
+.rel p { text-align: left; margin: 8px 0 0; }
+.locked { background: #fff7e0; border: 2px dashed #e0b23c; }
+.locked p { margin: 0; }
+.locked b.t { display: block; font-family: var(--mincho); font-size: 1.15rem; margin-bottom: 6px; }
+.share { display: flex; gap: 10px; flex-wrap: wrap; }
+.share a, .share button { flex: 1; min-width: 140px; text-align: center; text-decoration: none; font: inherit; font-weight: 900; padding: 12px; border-radius: 999px; border: 0; cursor: pointer; color: #fff; }
+.share .x { background: #111; } .share .line { background: #06C755; } .share .copy { background: var(--ink-soft); }
+.links { text-align: center; }
+.links a { display: inline-block; margin: 4px 8px; color: var(--teal); font-weight: 900; }
+.again { display: block; margin: 0 auto; background: none; border: 0; color: var(--ink-soft); text-decoration: underline; font: inherit; cursor: pointer; }
+.note-s { font-size: .78rem; color: var(--ink-soft); line-height: 1.7; }
+footer { text-align: center; font-size: .8rem; color: var(--ink-soft); padding: 20px 16px 40px; }
+.goal { width: 100%; font: inherit; font-size: 1rem; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+.goalshow { background: var(--ink); color: #fff; border-radius: 14px; padding: 14px 16px; font-weight: 700; margin: 0 0 6px; }
+.goalshow small { display: block; color: #f3b6c6; font-weight: 400; font-size: .8rem; }
+ol.steps { margin: 0; padding-left: 1.3em; } ol.steps li { margin-bottom: 8px; }
+.partner { display: flex; align-items: center; gap: 14px; }
+.partner .dot { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-family: var(--mincho); font-weight: 900; font-size: 30px; }
+.ethics { background: #fff; border: 2px solid var(--orange); border-radius: 14px; padding: 14px 16px; font-size: .92rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">場面別編 ｜ 採用面接（無料）</span>
+    <h1>あなたの面接、<br><em>自分に似た人</em>ばかり<br>採っていない？</h1>
+    <p class="lead">面接で見ているのは、候補者だけではありません。<br>じつは、<b>面接官のあなた自身の「見立てのくせ」</b>が、合否を左右しています。<br>あなたの生年月日を選ぶだけで、そのくせと、使える「逆の質問」がわかります。</p>
+  </header>
+
+  <form class="form" id="f">
+    <p>① まず、ほしい人を1行で書いてください <small style="font-weight:400;color:var(--ink-soft)">（書かなくてもOK）</small></p>
+    <input class="goal" type="text" id="goal" maxlength="60" placeholder="例：お客さまの話を最後まで聞ける、営業2年目くらいの人">
+    <p class="opt">② 面接官（あなた）の生年月日を選んでください</p>
+    <div class="selects">
+      <label>年<select id="y"></select></label>
+      <label>月<select id="m"></select></label>
+      <label>日<select id="d"></select></label>
+    </div>
+    <button class="go" type="submit">わたしの見立てのくせを見る</button>
+    <p class="privacy">入力した内容は、このページの中だけで使います。どこにも送られません。</p>
+  </form>
+
+  <div class="result" id="result" hidden aria-live="polite">
+    <div class="card hero" id="hero"></div>
+    <div class="card" id="eye"></div>
+    <div class="card" id="ask"></div>
+    <div class="card" id="mate"></div>
+    <div class="card">
+      <h3>面接の前の3分ワーク</h3>
+      <div id="goalShow"></div>
+      <ol class="steps">
+        <li>上の<b>「ほしい人」の1行</b>を、面接官全員で声に出して読む</li>
+        <li>自分が<b>見落としがちな人</b>を、ひとこと思い出しておく</li>
+        <li><b>「逆の質問」</b>を1つだけ、質問リストに書き足しておく</li>
+        <li>面接のあと、<b>「ほしい人の1行に、何点合っていたか」</b>で話し合う（印象の話から始めない）</li>
+      </ol>
+    </div>
+    <div class="card ethics">
+      <b>大切な約束：候補者を、生年月日で選ばない</b><br>
+      このチェックは、<b>面接官自身のくせ</b>を知るためのものです。候補者の生年月日をたずねたり、タイプで合否を決めたりすることには使わないでください。採用は、本人の適性と能力で公正に行いましょう。
+    </div>
+    <div class="card locked">
+      <p><b class="t">🔒 この先は「総合版」で</b>命式アプリには、このほかに<br>
+      ・<b>入社してからの育て方・任せ方</b>（入社後、本人の了解のうえで）<br>
+      ・<b>チーム全体の色のバランスから見た、次に必要な役割</b><br>
+      ・<b>面接官チームの組み方</b><br>
+      までが入っています。いま、全部をまとめて学べる仕組みを準備しています。</p>
+      <p style="margin-top:10px"><a id="more" href="#" style="color:var(--orange);font-weight:900">連載マガジンで最新情報を受け取る ▶</a></p>
+    </div>
+    <div class="card">
+      <h3>結果をシェアする</h3>
+      <div class="share">
+        <a class="x" id="shareX" target="_blank" rel="noopener">Xでシェア</a>
+        <a class="line" id="shareLine" target="_blank" rel="noopener">LINEで送る</a>
+        <button class="copy" type="button" id="copy">リンクをコピー</button>
+      </div>
+      <p class="note-s" style="margin-top:12px">シェアされるのはタイプ名だけです。生年月日や「ほしい人」の1行は送られません。</p>
+    </div>
+    <div class="card links">
+      <a href="./">日干チェック</a><a href="aisho.html">右腕との相性チェック</a><a href="nen.html">年の巡りチェック</a><a href="eigyo.html">決めゼリフチェック</a><a href="boku.html">迷ったときの一枚</a><a href="team.html">チームの五行バランス</a><a href="calendar.html">経営カレンダー</a><a href="buka.html">部下のほめ方・叱り方</a><a href="shikumi.html">仕組み度チェック</a><br>
+      <a href="https://note.com/lucky_panda5334/m/md9f7d3ee7413">連載「経営と陰陽五行」を読む →</a>
+    </div>
+    <button class="again" type="button" id="again">ほかの面接官で調べる</button>
+  </div>
+
+  <p class="note-s" style="margin-top:28px">※ 日干は生まれた日の「日柱」のいちばん上の字です。夜11時以降に生まれた方は、考え方によって翌日の字で見ることもあります。<br>※ タイプは「くせに気づく入り口」です。決めつけず、目の前の候補者の話をいちばん大切にしてください。</p>
+</div>
+<footer>営業革命！売上倍増コンテンツ集 ｜ 経営と陰陽五行</footer>
+
+<script>
+(() => {
+  'use strict';
+  const MORE_URL = 'https://note.com/lucky_panda5334/m/md9f7d3ee7413';   // 総合版のLPができたら差し替える
+  const track = (...a) => { if (typeof window.qmTrack === 'function') window.qmTrack(...a); };
+  // 日干 = (1970-01-01 からの日数 + 7) mod 10（教材の検証用エンジンと 1900〜2050 年の全日付で一致を確認ずみ）
+  const dayKan = (y, m, d) => (((Math.floor(Date.UTC(y, m - 1, d) / 864e5) + 7) % 10) + 10) % 10;
+  const KAN = [['甲','きのえ','大樹'],['乙','きのと','草花'],['丙','ひのえ','太陽'],['丁','ひのと','灯火'],['戊','つちのえ','大山'],
+               ['己','つちのと','田畑'],['庚','かのえ','刀剣'],['辛','かのと','宝石'],['壬','みずのえ','大海'],['癸','みずのと','雨露']];
+  const ORDER = ['木','火','土','金','水'];
+  const COLOR = { 木:'var(--moku)', 火:'var(--ka)', 土:'var(--do)', 金:'var(--kin)', 水:'var(--sui)' };
+  // 相棒＝自分の五行をおさえる（相剋で自分を引きしめる）五行。見落としを拾うブレーキ役
+  const MATE = { 木:'金', 火:'水', 土:'木', 金:'火', 水:'土' };
+  const MATE_TXT = {
+    金:'基準と数字で、冷静に線を引ける人。あなたが「勢い」で高く見た候補者を、落ち着いて見直してくれます。',
+    水:'情報を集めて、静かに見きわめる人。あなたが「盛り上がり」で決めかけたとき、事実に引きもどしてくれます。',
+    木:'まっすぐに伸びる力を見る人。あなたが「安定」を重く見すぎたとき、伸びしろに光を当ててくれます。',
+    火:'人の熱や気持ちを感じとる人。あなたが「正しさ」で切りすぎたとき、人柄のよさを拾ってくれます。',
+    土:'地に足のついた現実を見る人。あなたが「大きな話」に乗りかけたとき、足元を確かめてくれます。'
+  };
+  // 10タイプ別の見立てのくせ（五行の性質から組み立てたオリジナル）
+  const D = {
+    甲: { type:'まっすぐな柱を探すタイプ', like:'意志がはっきりしていて、まっすぐな人。「自分がやります」と言えるリーダー型。', miss:'控えめで、まわりを支えることで力を出す人。考えてから話す、慎重な人。', trap:'意見をはっきり言う人を、それだけで「頼もしい」と感じてしまう。', q:'だれかを立てる役に回ったとき、どんな工夫をしましたか？' },
+    乙: { type:'和をつくる人を探すタイプ', like:'感じがよく、相手に合わせられる協調型の人。', miss:'口数は少なくても芯のある人。ぶつかってでも意見を言える人。', trap:'場の空気がなごんだだけで「いい人だ」と判断してしまう。', q:'まわりと意見がちがったとき、それをどう伝えましたか？' },
+    丙: { type:'明るい熱を探すタイプ', like:'明るくエネルギッシュで、話が盛り上がる人。', miss:'静かに考える人。表に出ず、裏方で光る人。', trap:'「盛り上がった面接」を「よい面接」と思いこんでしまう。', q:'だれにも見られずに、ひとりでこつこつ続けたことを教えてください。' },
+    丁: { type:'こまやかさを探すタイプ', like:'よく気づき、言葉を選んで話す、繊細な人。', miss:'ざっくりしていても、行動が早い人。まず動いてから考える人。', trap:'小さな言葉づかいひとつで、印象を決めすぎてしまう。', q:'準備が足りないまま動いたとき、どうやって立て直しましたか？' },
+    戊: { type:'安定感を探すタイプ', like:'落ち着いていて、誠実で、ブレない人。', miss:'変化を楽しむ人。発想が大きく飛ぶ人。', trap:'「長く続けてくれそう」という安心感で、点を上げてしまう。', q:'それまでのやり方を、大きく変えた経験はありますか？' },
+    己: { type:'育てがいを探すタイプ', like:'気配りができて、面倒見のいいコツコツ型の人。', miss:'ひとりで決めて成果を出す人。挑戦が好きな人。', trap:'自分が「育てやすそう」と感じる人を選んでしまう。', q:'ひとりで決めて、結果を出した場面を教えてください。' },
+    庚: { type:'決断力を探すタイプ', like:'結論が早く、はっきり言える決断型の人。', miss:'慎重に考える人。人と人の間をとりもつ調整役。', trap:'答えの「速さ」を、そのまま能力の高さと見てしまう。', q:'すぐに決めなかったことで、うまくいった経験はありますか？' },
+    辛: { type:'磨かれた品を探すタイプ', like:'品があり、仕上がりにこだわる、センスのある人。', miss:'粗削りでも、伸びしろの大きい人。', trap:'身だしなみや言葉の美しさで、点を上げてしまう。', q:'失敗しながら身につけたことを教えてください。' },
+    壬: { type:'スケールを探すタイプ', like:'発想が大きく、自由に動ける行動派の人。', miss:'細かいところを詰める人。決まりをきちんと守る人。', trap:'大きな夢を語る人に、つい乗ってしまう。', q:'小さな約束をきちんと守るために、ふだんしていることは？' },
+    癸: { type:'頭の切れを探すタイプ', like:'頭の回転が速く、よく調べていて、筋道立てて話す人。', miss:'気持ちで人を動かす人。現場で体が先に動く人。', trap:'話の筋道のきれいさを、そのまま実力と見てしまう。', q:'理屈より先に、体が動いた経験を教えてください。' }
+  };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  const opt = (sel, from, to, val, suf) => { sel.innerHTML = ''; for (let i = from; i <= to; i++) sel.add(new Option(i + suf, i, false, i === val)); };
+  const daysIn = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+  opt($('y'), 1900, 2050, 1975, '年'); opt($('m'), 1, 12, 1, '月');
+  const fill = () => { const n = daysIn(+$('y').value, +$('m').value); opt($('d'), 1, n, Math.min(+$('d').value || 1, n), '日'); };
+  fill(); $('y').addEventListener('change', fill); $('m').addEventListener('change', fill);
+  $('more').href = MORE_URL;
+  $('more').addEventListener('click', () => track('more_click', { tool: 'mensetsu' }));
+
+  function show(i, goal) {
+    const [k, yomi, tatoe] = KAN[i], g = ORDER[Math.floor(i / 2)], p = D[k], mg = MATE[g];
+    $('result').style.setProperty('--c', COLOR[g]);
+    $('hero').innerHTML = `<p class="label">面接官（あなた）の日干は</p><div class="kan">${k}</div>
+      <h2>${k}（${yomi}）＝${tatoe}</h2><span class="type">${esc(p.type)}</span>
+      <p class="ess">あなたは面接で、無意識のうちに<b>「${esc(p.like.replace(/。$/, ''))}」</b>を探しがちです。それ自体は、あなたの持ち味です。ただし、その分だけ見落としも生まれます。</p>`;
+    $('eye').innerHTML = `<h3>高く評価しがちな人</h3><div class="say ok">${esc(p.like)}</div>
+      <h3 style="margin-top:20px">見落としがちな人</h3><div class="say ng">${esc(p.miss)}<small>この人たちが、じつはチームに足りない力を持っていることがあります。</small></div>
+      <h3 style="margin-top:20px">はまりやすい落とし穴</h3><p class="tip">${esc(p.trap)}</p>`;
+    $('ask').innerHTML = `<h3>面接で使える「逆の質問」</h3>
+      <p style="margin:0 0 10px">あなたが見落としがちな力を、候補者から引き出すための質問です。質問リストに1つ足すだけで、見え方が変わります。</p>
+      <div class="say ok">「${esc(p.q)}」</div>`;
+    $('mate').innerHTML = `<h3>一緒に面接に入るとよい相棒</h3>
+      <div class="partner"><div class="dot" style="background:${COLOR[mg]}">${mg}</div>
+      <p style="margin:0">日干が<b>${mg}</b>の五行の人。${esc(MATE_TXT[mg])}</p></div>
+      <p class="note-s" style="margin-top:10px">ちがう色の人と組むと、ひとりでは見えないものが見えてきます。相棒の日干は <a href="./" style="color:var(--orange);font-weight:900">日干チェック</a> で調べられます。</p>`;
+    $('goalShow').innerHTML = goal ? `<p class="goalshow"><small>わたしたちが、ほしい人</small>${esc(goal)}</p>` : `<p class="note-s" style="margin:0 0 8px">※ 上の①に「ほしい人」を1行書くと、ここに表示されます。</p>`;
+    track('check_done', { tool: 'mensetsu', result: k + '_' + tatoe });
+    const url = location.origin + location.pathname;
+    const text = `面接官のわたしは「${p.type}」でした。見落としがちなのは…意外な人。 #経営と陰陽五行`;
+    $('shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+    $('shareLine').href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+    $('shareX').onclick = () => track('share', { tool: 'mensetsu', method: 'x' });
+    $('shareLine').onclick = () => track('share', { tool: 'mensetsu', method: 'line' });
+    $('copy').onclick = () => {
+      track('share', { tool: 'mensetsu', method: 'copy' });
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+        .then(() => { $('copy').textContent = 'コピーしました'; })
+        .catch(() => { prompt('このリンクをコピーしてください', url); });
+    };
+    $('result').hidden = false;
+    $('hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('f').addEventListener('submit', e => { e.preventDefault(); show(dayKan(+$('y').value, +$('m').value, +$('d').value), $('goal').value.trim()); });
+  $('again').addEventListener('click', () => { $('result').hidden = true; $('copy').textContent = 'リンクをコピー'; $('f').scrollIntoView({ behavior: 'smooth' }); });
+})();
+</script>
+</body>
+</html>
