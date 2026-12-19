@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会議の「役の帽子」チェック ― いつも同じ人ばかり話す会議を変える｜経営と陰陽五行</title>
+<meta name="description" content="生年月日を選ぶだけで、会議でのあなたのくせ・いちばん光る役・使えるひとことがわかる無料チェック。メンバーを入れると、会議に足りない役と「帽子」の配り方も出ます。">
+<link rel="canonical" href="https://yabemasaru23-source.github.io/nikkan-check/kaigi.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="その会議、いつも同じ人ばかり話してない？ ― 会議の「役の帽子」チェック">
+<meta property="og:description" content="生年月日を選ぶだけで、会議でのくせと、いちばん光る役がわかる。メンバーを入れると足りない役も。">
+<meta property="og:url" content="https://yabemasaru23-source.github.io/nikkan-check/kaigi.html">
+<meta property="og:image" content="https://yabemasaru23-source.github.io/nikkan-check/ogp-kaigi.png">
+<meta property="og:site_name" content="営業革命！売上倍増コンテンツ集">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script src="analytics.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;900&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eef4fa; --paper: #ffffff; --ink: #1b2733; --ink-soft: #526070; --line: #cfdcea;
+  --teal: #12355b; --teal-d: #0a2240; --orange: #1f9e8a; --orange-soft: #dff5ef;
+  --ok: #2d7a4a; --ok-soft: #dcefe2; --ng: #c03430; --ng-soft: #f8e1dc;
+  --moku: #2d7a4a; --ka: #c03430; --do: #a87018; --kin: #5d6a7c; --sui: #2854a0;
+  --mincho: "Zen Old Mincho", "Yu Mincho", serif;
+  --gothic: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--gothic); font-size: 17px; line-height: 1.85; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 16px 64px; }
+header { text-align: center; padding: 36px 0 8px; }
+.kicker { display: inline-block; padding: 4px 16px; border-radius: 999px; background: var(--teal); color: #fff; font-weight: 900; font-size: .85rem; letter-spacing: .12em; }
+h1 { font-family: var(--mincho); font-weight: 900; font-size: clamp(1.6rem, 6.2vw, 2.4rem); line-height: 1.4; margin: 14px 0 8px; }
+h1 em { font-style: normal; color: var(--orange); }
+.lead { color: var(--ink-soft); margin: 0 0 24px; }
+.form { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 22px 18px; }
+.form p { margin: 0 0 10px; font-weight: 700; }
+.form p.opt { margin-top: 18px; }
+.form p.opt small { font-weight: 400; color: var(--ink-soft); }
+.selects { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+.selects label { display: grid; gap: 4px; font-size: .85rem; color: var(--ink-soft); }
+select { font: inherit; font-size: 1.1rem; padding: 10px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; }
+select:focus, button:focus-visible, a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.go { margin-top: 18px; width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 900; font-size: 1.15rem; padding: 15px; border-radius: 999px; background: var(--orange); color: #fff; box-shadow: 0 5px 0 #136b5d; }
+.go:active { transform: translateY(2px); box-shadow: 0 3px 0 #136b5d; }
+.privacy { font-size: .78rem; color: var(--ink-soft); margin: 12px 0 0; text-align: center; }
+.result { margin-top: 28px; }
+.result[hidden] { display: none; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px 20px; margin-bottom: 16px; }
+.card[hidden] { display: none; }
+.hero { text-align: center; border-top: 8px solid var(--c); }
+.hero .label { margin: 0; font-weight: 700; color: var(--ink-soft); }
+.kan { display: grid; place-items: center; width: 110px; height: 110px; margin: 10px auto; border-radius: 18px; background: var(--c); color: #fff; font-family: var(--mincho); font-weight: 900; font-size: 76px; line-height: 1; }
+.hero h2 { font-family: var(--mincho); font-weight: 900; font-size: 1.7rem; margin: 0; color: var(--c); }
+.hero .type { display: inline-block; margin: 8px 0 10px; background: var(--ink); color: #fff; font-weight: 900; border-radius: 999px; padding: 2px 14px; font-size: .9rem; }
+.hero p.ess { margin: 0; color: var(--ink-soft); text-align: left; }
+h3 { font-family: var(--mincho); font-weight: 900; font-size: 1.25rem; margin: 0 0 12px; }
+h3 + p { margin-top: 0; }
+.say { border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; font-weight: 700; }
+.say.ok { background: var(--ok-soft); border-left: 6px solid var(--ok); }
+.say.ng { background: var(--ng-soft); border-left: 6px solid var(--ng); }
+.say small { display: block; font-weight: 400; color: var(--ink-soft); font-size: .85rem; }
+.tip { background: var(--orange-soft); border-left: 6px solid var(--orange); border-radius: 12px; padding: 10px 14px; margin: 0; }
+.rel { text-align: center; }
+.rel .badge { display: inline-block; background: var(--teal); color: #fff; font-weight: 900; border-radius: 999px; padding: 4px 16px; margin-bottom: 8px; }
+.rel .pair { font-family: var(--mincho); font-weight: 900; font-size: 1.3rem; margin: 0 0 6px; }
+.rel p { text-align: left; margin: 8px 0 0; }
+.locked { background: #fff7e0; border: 2px dashed #e0b23c; }
+.locked p { margin: 0; }
+.locked b.t { display: block; font-family: var(--mincho); font-size: 1.15rem; margin-bottom: 6px; }
+.share { display: flex; gap: 10px; flex-wrap: wrap; }
+.share a, .share button { flex: 1; min-width: 140px; text-align: center; text-decoration: none; font: inherit; font-weight: 900; padding: 12px; border-radius: 999px; border: 0; cursor: pointer; color: #fff; }
+.share .x { background: #111; } .share .line { background: #06C755; } .share .copy { background: var(--ink-soft); }
+.links { text-align: center; }
+.links a { display: inline-block; margin: 4px 8px; color: var(--teal); font-weight: 900; }
+.again { display: block; margin: 0 auto; background: none; border: 0; color: var(--ink-soft); text-decoration: underline; font: inherit; cursor: pointer; }
+.note-s { font-size: .78rem; color: var(--ink-soft); line-height: 1.7; }
+footer { text-align: center; font-size: .8rem; color: var(--ink-soft); padding: 20px 16px 40px; }
+.goal { width: 100%; font: inherit; font-size: 1rem; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+.goalshow { background: var(--ink); color: #fff; border-radius: 14px; padding: 14px 16px; font-weight: 700; margin: 0 0 6px; }
+.goalshow small { display: block; color: #9fe3d3; font-weight: 400; font-size: .8rem; }
+ol.steps { margin: 0; padding-left: 1.3em; } ol.steps li { margin-bottom: 8px; }
+.partner { display: flex; align-items: center; gap: 14px; }
+.partner .dot { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-family: var(--mincho); font-weight: 900; font-size: 30px; }
+.ethics { background: #fff; border: 2px solid var(--orange); border-radius: 14px; padding: 14px 16px; font-size: .92rem; }
+.mem { display:grid; grid-template-columns: 1fr; gap:8px; margin-top:8px }
+.mem .row { display:flex; gap:6px; align-items:center; flex-wrap:wrap }
+.mem input[type=text]{ width:7em; font:inherit; padding:8px; border:1px solid var(--line); border-radius:8px; background:var(--bg) }
+.mem select{ font:inherit; padding:8px 4px; border:1px solid var(--line); border-radius:8px; background:var(--bg) }
+.flow { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0 }
+.flow span.st { color:#fff; font-weight:900; border-radius:10px; padding:6px 10px; font-size:.9rem }
+.flow i { font-style:normal; color:var(--ink-soft) }
+.hat { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed var(--line) }
+.hat:last-child{ border-bottom:0 }
+.hat .dot{ flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:900; font-size:20px }
+.hat .who{ font-weight:900 } .miss{ color:#b3261e; font-weight:900 }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">場面別編 ｜ 会議（無料）</span>
+    <h1>その会議、<br><em>いつも同じ人</em>ばかり<br>話してない？</h1>
+    <p class="lead">会議が決まらないのは、人が悪いからではありません。<br><b>だれも「役」を持っていないから</b>です。<br>生年月日を選ぶだけで、あなたがいちばん光る「役の帽子」がわかります。</p>
+  </header>
+
+  <form class="form" id="f">
+    <p>① 次の会議で決めたいことを1行で書いてください <small style="font-weight:400;color:var(--ink-soft)">（書かなくてもOK）</small></p>
+    <input class="goal" type="text" id="goal" maxlength="60" placeholder="例：来月のキャンペーンを、AかBか決める">
+    <p class="opt">② あなたの生年月日を選んでください</p>
+    <div class="selects">
+      <label>年<select id="y"></select></label>
+      <label>月<select id="m"></select></label>
+      <label>日<select id="d"></select></label>
+    </div>
+    <p class="opt">③ 会議のメンバーも入れると、足りない役がわかります <small style="font-weight:400;color:var(--ink-soft)">（任意・5人まで）</small></p>
+    <div class="mem" id="mem"></div>
+    <button class="go" type="submit">わたしの「役の帽子」を見る</button>
+    <p class="privacy">入力した内容は、このページの中だけで使います。どこにも送られません。</p>
+  </form>
+
+  <div class="result" id="result" hidden aria-live="polite">
+    <div class="card hero" id="hero"></div>
+    <div class="card" id="me"></div>
+    <div class="card">
+      <h3>会議は「相生（そうじょう）の順」で進める</h3>
+      <p style="margin:0 0 6px">五行が次の五行を生む順番に、会議を5つの場面に分けます。場面ごとに、その色の人が主役です。</p>
+      <div class="flow" id="flow"></div>
+      <p class="note-s" style="margin:6px 0 0">出す → 広げる → まとめる → 決める → 確かめる。<br>いきなり「決める」から始めると、意見が出ないまま、声の大きい人の案に決まりがちです。</p>
+    </div>
+    <div class="card" id="team"></div>
+    <div class="card">
+      <h3>次の会議の前の3分ワーク</h3>
+      <div id="goalShow"></div>
+      <ol class="steps">
+        <li><b>決めたいこと1行</b>を、会議の最初に読み上げる</li>
+        <li>5つの役の<b>帽子を配る</b>（足りない役は、だれかがかぶる）</li>
+        <li>「出す」「広げる」の場面では、<b>反対意見を言わない</b>約束をする</li>
+        <li>最後に<b>「確かめ役」</b>が、決まったこと・だれが・いつまでを読み上げる</li>
+      </ol>
+    </div>
+    <div class="card locked">
+      <p><b class="t">🔒 この先は「総合版」で</b>命式アプリには、このほかに<br>
+      ・<b>会議の日どりの選び方</b>（月運・日運から）<br>
+      ・<b>チーム全体の色のバランスと、次に必要な役割</b><br>
+      ・<b>リーダーと右腕の組み合わせ</b><br>
+      までが入っています。いま、全部をまとめて学べる仕組みを準備しています。</p>
+      <p style="margin-top:10px"><a id="more" href="#" style="color:var(--orange);font-weight:900">連載マガジンで最新情報を受け取る ▶</a></p>
+    </div>
+    <div class="card">
+      <h3>結果をシェアする</h3>
+      <div class="share">
+        <a class="x" id="shareX" target="_blank" rel="noopener">Xでシェア</a>
+        <a class="line" id="shareLine" target="_blank" rel="noopener">LINEで送る</a>
+        <button class="copy" type="button" id="copy">リンクをコピー</button>
+      </div>
+      <p class="note-s" style="margin-top:12px">シェアされるのは役の名前だけです。生年月日やメンバーの情報は送られません。</p>
+    </div>
+    <div class="card links">
+      <a href="./">日干チェック</a><a href="aisho.html">右腕との相性チェック</a><a href="nen.html">年の巡りチェック</a><a href="eigyo.html">決めゼリフチェック</a><a href="boku.html">迷ったときの一枚</a><a href="team.html">チームの五行バランス</a><a href="calendar.html">経営カレンダー</a><a href="buka.html">部下のほめ方・叱り方</a><a href="mensetsu.html">面接官のくせ</a><a href="shikumi.html">仕組み度チェック</a><a href="movie.html">▶ 紹介動画</a><br>
+      <a href="https://note.com/lucky_panda5334/m/md9f7d3ee7413">連載「経営と陰陽五行」を読む →</a>
+    </div>
+    <button class="again" type="button" id="again">もう一度調べる</button>
+  </div>
+
+  <p class="note-s" style="margin-top:28px">※ 日干は生まれた日の「日柱」のいちばん上の字です。夜11時以降に生まれた方は、考え方によって翌日の字で見ることもあります。<br>※ 役はあくまで「試してみるきっかけ」です。人を決めつけず、本人の希望も聞いて配ってください。</p>
+</div>
+<footer>営業革命！売上倍増コンテンツ集 ｜ 経営と陰陽五行</footer>
+
+<script>
+(() => {
+  'use strict';
+  const MORE_URL = 'https://note.com/lucky_panda5334/m/md9f7d3ee7413';
+  const track = (...a) => { if (typeof window.qmTrack === 'function') window.qmTrack(...a); };
+  const dayKan = (y, m, d) => (((Math.floor(Date.UTC(y, m - 1, d) / 864e5) + 7) % 10) + 10) % 10;
+  const KAN = [['甲','きのえ','大樹'],['乙','きのと','草花'],['丙','ひのえ','太陽'],['丁','ひのと','灯火'],['戊','つちのえ','大山'],
+               ['己','つちのと','田畑'],['庚','かのえ','刀剣'],['辛','かのと','宝石'],['壬','みずのえ','大海'],['癸','みずのと','雨露']];
+  const ORDER = ['木','火','土','金','水'];
+  const COLOR = { 木:'var(--moku)', 火:'var(--ka)', 土:'var(--do)', 金:'var(--kin)', 水:'var(--sui)' };
+  // 五行ごとの「役の帽子」（相生の順＝会議の進む順）
+  const ROLE = {
+    木:{ hat:'出し役', step:'出す', job:'アイデアや案を、まず数多く出す。質より量で口火を切る。', line:'「まず、思いつくまま3つ出してみます」' },
+    火:{ hat:'広げ役', step:'広げる', job:'場をあたため、まだ話していない人に話をふる。案をふくらませる。', line:'「〇〇さんは、どう思いますか？」' },
+    土:{ hat:'まとめ役', step:'まとめる', job:'出た意見の共通点を見つけ、2〜3案にまとめる。', line:'「いま出た話は、大きく2つにまとめられそうです」' },
+    金:{ hat:'決め役', step:'決める', job:'基準をはっきりさせ、案をしぼって線を引く。反対意見もここで言う。', line:'「決める基準は、費用と早さの2つでいいですか？」' },
+    水:{ hat:'確かめ役', step:'確かめる', job:'事実や数字を確かめ、決まったこと・担当・期限を記録して読み上げる。', line:'「決まったことを読み上げます。担当と期限は…」' }
+  };
+  // 10タイプ別：会議でのくせ（五行と陰陽の性質から組み立てたオリジナル）
+  const D = {
+    甲:{ type:'口火を切る大樹', habit:'最初に意見を言って、流れをつくる。そのぶん、自分の案に話が寄りがち。', tip:'最初に言ったあとは、ほかの人の案を2つ聞くまで待つ。' },
+    乙:{ type:'つなぐ草花', habit:'人の意見に「いいですね」と乗るのが上手。自分の案は、最後まで言わないことも。', tip:'「乗る」前に、自分の案をひとつだけ紙に書いておく。' },
+    丙:{ type:'場を照らす太陽', habit:'会議を明るくし、話をどんどん広げる。広げすぎて、時間が足りなくなりがち。', tip:'広げる時間を「10分」と決めてから話す。' },
+    丁:{ type:'気づく灯火', habit:'小さな違和感や、だれかの表情によく気づく。でも、その場では言いそびれがち。', tip:'気づいたことは「ひとつ質問してもいいですか」で出す。' },
+    戊:{ type:'受けとめる大山', habit:'どっしり聞いて、最後にまとめる。動きが遅く見られることも。', tip:'まとめる前に「ここまでで3分ください」と宣言する。' },
+    己:{ type:'育てる田畑', habit:'全員の意見を大切にして、まとめ上手。全員に気をつかって、決めきれないことも。', tip:'まとめたら「この2案から選びましょう」と、選ぶところまで言う。' },
+    庚:{ type:'断ち切る刀剣', habit:'結論が早く、ズバッと決める。早すぎて、ほかの人が意見を出しそびれることも。', tip:'決める前に「反対の意見、ある人？」と一度だけ聞く。' },
+    辛:{ type:'磨く宝石', habit:'案の細かい穴によく気づき、質を上げる。指摘が多いと、場が固くなりがち。', tip:'指摘の前に、その案のよいところをひとつ言う。' },
+    壬:{ type:'流れをつくる大海', habit:'大きな方向や、先の話をするのが得意。話が大きくなり、目の前の決めごとがぼやけることも。', tip:'大きな話のあとに「では今日は、何を決めますか」と戻す。' },
+    癸:{ type:'しみこむ雨露', habit:'よく調べ、事実で話す。調べてから話したくて、発言が遅れがち。', tip:'「調べきれていませんが」と前置きして、早めに出す。' }
+  };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  const opt = (sel, from, to, val, suf, blank) => { sel.innerHTML = ''; if (blank) sel.add(new Option(blank, '')); for (let i = from; i <= to; i++) sel.add(new Option(i + suf, i, false, i === val)); };
+  const daysIn = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+  opt($('y'), 1900, 2050, 1975, '年'); opt($('m'), 1, 12, 1, '月');
+  const fill = () => { const n = daysIn(+$('y').value, +$('m').value); opt($('d'), 1, n, Math.min(+$('d').value || 1, n), '日'); };
+  fill(); $('y').addEventListener('change', fill); $('m').addEventListener('change', fill);
+  // メンバー欄（5人）
+  for (let i = 0; i < 5; i++) {
+    const r = document.createElement('div'); r.className = 'row';
+    r.innerHTML = `<input type="text" maxlength="10" placeholder="呼び名${i + 1}" data-n>` +
+      `<select data-y></select><select data-m></select><select data-d></select>`;
+    $('mem').appendChild(r);
+    const [sy, sm, sd] = r.querySelectorAll('select');
+    opt(sy, 1940, 2010, null, '年', '年'); opt(sm, 1, 12, null, '月', '月'); opt(sd, 1, 31, null, '日', '日');
+  }
+  $('more').href = MORE_URL;
+  $('more').addEventListener('click', () => track('more_click', { tool: 'kaigi' }));
+  $('flow').innerHTML = ORDER.map(g => `<span class="st" style="background:${COLOR[g]}">${ROLE[g].step}（${g}）</span>`).join('<i>→</i>');
+
+  function members() {
+    return [...$('mem').children].map((r, i) => {
+      const n = r.querySelector('[data-n]').value.trim() || `メンバー${i + 1}`;
+      const [y, m, d] = [...r.querySelectorAll('select')].map(s => +s.value);
+      if (!y || !m || !d || d > daysIn(y, m)) return null;
+      return { n, g: ORDER[Math.floor(dayKan(y, m, d) / 2)] };
+    }).filter(Boolean);
+  }
+
+  function show(i, goal) {
+    const [k, yomi, tatoe] = KAN[i], g = ORDER[Math.floor(i / 2)], p = D[k], R = ROLE[g];
+    $('result').style.setProperty('--c', COLOR[g]);
+    $('hero').innerHTML = `<p class="label">あなたの日干は</p><div class="kan">${k}</div>
+      <h2>${k}（${yomi}）＝${tatoe}</h2><span class="type">${esc(p.type)}</span>
+      <p class="ess">あなたがいちばん光るのは<b>「${R.hat}」</b>の帽子です。会議の<b>「${R.step}」</b>の場面で、主役になってください。</p>`;
+    $('me').innerHTML = `<h3>あなたの役：${R.hat}</h3><div class="say ok">${esc(R.job)}<small>使えるひとこと：${esc(R.line)}</small></div>
+      <h3 style="margin-top:20px">会議でのくせ</h3><p class="tip">${esc(p.habit)}</p>
+      <h3 style="margin-top:20px">次の会議で、ひとつだけ</h3><div class="say ng" style="border-color:var(--orange)">${esc(p.tip)}</div>`;
+    const ms = [{ n: 'あなた', g }].concat(members());
+    let html = '<h3>この会議の「役の帽子」</h3>';
+    if (ms.length === 1) {
+      html += '<p style="margin:0">上の③にメンバーを入れると、だれがどの帽子に向いているか、どの役が足りないかがわかります。</p>';
+    } else {
+      html += ORDER.map(e => {
+        const who = ms.filter(x => x.g === e).map(x => esc(x.n));
+        return `<div class="hat"><div class="dot" style="background:${COLOR[e]}">${e}</div><div><span class="who">${ROLE[e].hat}</span>：` +
+          (who.length ? who.join('、') : '<span class="miss">いません → だれかがこの帽子をかぶる</span>') +
+          `<br><small style="color:var(--ink-soft)">${esc(ROLE[e].job)}</small></div></div>`;
+      }).join('');
+      const miss = ORDER.filter(e => !ms.some(x => x.g === e));
+      html += miss.length ? `<p class="note-s" style="margin-top:10px">足りない役（${miss.map(e => ROLE[e].hat).join('・')}）は、<b>その場面だけ、だれかが意識してかぶる</b>だけで、会議の進み方が変わります。</p>`
+                          : '<p class="note-s" style="margin-top:10px">5つの役がそろっています。あとは、場面ごとに主役を交代するだけです。</p>';
+      track('team_input', { tool: 'kaigi', n: ms.length, miss: miss.length });
+    }
+    $('team').innerHTML = html;
+    $('goalShow').innerHTML = goal ? `<p class="goalshow"><small>次の会議で、決めたいこと</small>${esc(goal)}</p>` : `<p class="note-s" style="margin:0 0 8px">※ 上の①に「決めたいこと」を1行書くと、ここに表示されます。</p>`;
+    track('check_done', { tool: 'kaigi', result: k + '_' + tatoe });
+    const url = location.origin + location.pathname;
+    const text = `会議でのわたしの役は「${R.hat}」でした。いつも同じ人ばかり話す会議、変えられるかも。 #経営と陰陽五行`;
+    $('shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+    $('shareLine').href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+    $('shareX').onclick = () => track('share', { tool: 'kaigi', method: 'x' });
+    $('shareLine').onclick = () => track('share', { tool: 'kaigi', method: 'line' });
+    $('copy').onclick = () => {
+      track('share', { tool: 'kaigi', method: 'copy' });
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+        .then(() => { $('copy').textContent = 'コピーしました'; })
+        .catch(() => { prompt('このリンクをコピーしてください', url); });
+    };
+    $('result').hidden = false;
+    $('hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('f').addEventListener('submit', e => { e.preventDefault(); show(dayKan(+$('y').value, +$('m').value, +$('d').value), $('goal').value.trim()); });
+  $('again').addEventListener('click', () => { $('result').hidden = true; $('copy').textContent = 'リンクをコピー'; $('f').scrollIntoView({ behavior: 'smooth' }); });
+})();
+</script>
+</body>
+</html>
